@@ -11,6 +11,11 @@ use Illuminate\Support\Facades\Route;
 
 // One click from an email turns the digest off. The link is signed, so it needs no sign-in and cannot be guessed.
 Route::get('/me/digest/stop/{user}', [PreferenceController::class, 'stop'])->middleware(['signed', 'throttle:20,1'])->name('me.digest.stop');
+// RFC 8058 one-click: mail clients POST to the same signed address with no session and no CSRF token (EA-2, E-05).
+Route::post('/me/digest/stop/{user}', [PreferenceController::class, 'stopOneClick'])
+    ->middleware(['signed', 'throttle:20,1'])
+    ->withoutMiddleware(['Illuminate\Foundation\Http\Middleware\PreventRequestForgery', 'Illuminate\Foundation\Http\Middleware\VerifyCsrfToken', 'Illuminate\Foundation\Http\Middleware\ValidateCsrfToken'])
+    ->name('me.digest.stop.post');
 
 Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified', ReverifyWithInfoDot::class, EnsureCompanyEntitled::class])->prefix('me')->group(function () {
     Route::get('/', [LibraryController::class, 'home'])->name('me.home');
@@ -30,6 +35,7 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified',
 
     Route::get('/preferences', [PreferenceController::class, 'show'])->name('me.preferences');
     Route::put('/preferences', [PreferenceController::class, 'update'])->name('me.preferences.update');
+    Route::put('/preferences/mail', [PreferenceController::class, 'updateMail'])->name('me.preferences.mail');
     Route::get('/export', [PreferenceController::class, 'export'])->name('me.export');
     Route::get('/operate', OperateController::class)->name('me.operate');
     Route::delete('/data', [PreferenceController::class, 'erase'])->name('me.erase');

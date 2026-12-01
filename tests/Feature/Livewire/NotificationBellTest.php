@@ -92,7 +92,8 @@ class NotificationBellTest extends TestCase
 
         Livewire::actingAs($user)->test(NotificationBell::class)
             ->assertSee('Overdue tasks spiked')
-            ->assertSeeHtml('href="'.route('dashboard').'"');
+            // The link goes through the server, which marks it read and opens the right company (EA-2, E-06/E-08).
+            ->assertSeeHtml('href="'.route('notifications.open', $user->fresh()->notifications->first()->id).'"');
     }
 
     public function test_it_falls_back_to_polling_so_it_still_updates_where_websockets_cannot_run(): void

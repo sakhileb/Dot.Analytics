@@ -101,14 +101,17 @@ class SavedReportsPanel extends Component
         ]);
 
         try {
+            // The report's own settings, as the scheduled run uses them (EA-2, F-04).
             $output = app(ReportGenerationService::class)->generateJson(
                 $team,
                 $report->reportType() ?? 'insights',
+                $report->config ?? [],
             );
 
             $run->update(['status' => 'completed', 'output' => $output, 'completed_at' => now()]);
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
             $run->update(['status' => 'failed', 'completed_at' => now()]);
+            report($e);
         }
 
         unset($this->reports);

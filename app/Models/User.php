@@ -80,6 +80,8 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'is_platform_operator' => 'boolean',
+            'mail_briefings' => 'boolean',
+            'mail_alerts' => 'boolean',
         ];
     }
 

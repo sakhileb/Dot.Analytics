@@ -185,6 +185,22 @@ class MyLibraryTest extends TestCase
 
         $this->artisan('library:digest weekly')->expectsOutputToContain('1 sent')->assertSuccessful();
         Mail::assertSent(LibraryDigest::class, fn ($m) => $m->hasTo($user->email) && str_contains($m->stopUrl, 'signature='));
+        // EA-2 E-10: a second run in the same period sends nothing again.
+        Preference::where('user_id', $user->id)->update(['last_digest_at' => now()->subDay()]);
+        $this->artisan('library:digest weekly')->expectsOutputToContain('0 sent')->assertSuccessful();
+        Mail::assertSentCount(1);
+    }
+
+    public function test_the_mail_clients_one_click_unsubscribe_turns_the_digest_off(): void
+    {
+        $user = $this->user();
+        Preference::create(['user_id' => $user->id, 'digest' => 'weekly']);
+
+        $this->post('/me/digest/stop/'.$user->id, ['List-Unsubscribe' => 'One-Click'])->assertForbidden();
+        $this->assertSame('weekly', $user->libraryPreference()->first()->digest);
+
+        $this->post(URL::signedRoute('me.digest.stop', ['user' => $user->id]), ['List-Unsubscribe' => 'One-Click'])->assertNoContent();
+        $this->assertSame('off', $user->libraryPreference()->first()->digest);
     }
 
     public function test_the_email_link_turns_the_digest_off_without_signing_in_and_a_forged_link_does_nothing(): void

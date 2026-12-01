@@ -13,6 +13,17 @@
         </form>
     </section>
 
+    <section class="wrap section" aria-labelledby="m-h">
+        <div class="section-head"><h2 id="m-h">Company emails</h2></div>
+        <p class="prose">Briefings and critical alerts for the companies you belong to always appear in the bell. Choose whether they also come by email.</p>
+        <form method="post" action="{{ route('me.preferences.mail') }}" class="form-stack">
+            @csrf @method('PUT')
+            <label><input type="checkbox" name="mail_briefings" value="1" @checked($mailBriefings)> Email me daily, weekly and monthly briefings</label>
+            <label><input type="checkbox" name="mail_alerts" value="1" @checked($mailAlerts)> Email me critical alerts</label>
+            <button class="btn" type="submit">Save</button>
+        </form>
+    </section>
+
     <section class="wrap section" aria-labelledby="x-h">
         <div class="section-head"><h2 id="x-h">Your data</h2></div>
         <p class="prose">Download everything the library keeps about you, or delete it. Deleting removes your watchlist, saved items, alerts and this setting at once. Your account itself belongs to InfoDot and is not touched.</p>
