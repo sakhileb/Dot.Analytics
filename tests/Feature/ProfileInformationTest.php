@@ -33,4 +33,18 @@ class ProfileInformationTest extends TestCase
         $this->assertEquals('Test Name', $user->fresh()->name);
         $this->assertEquals('test@example.com', $user->fresh()->email);
     }
+
+    public function test_email_cannot_be_changed_here_while_infodot_owns_identity(): void
+    {
+        config(['dotsso.enabled' => true]);
+        $this->actingAs($user = User::factory()->create(['email' => 'owner@example.com']));
+
+        Livewire::test(UpdateProfileInformationForm::class)
+            ->set('state', ['name' => 'New Name', 'email' => 'victim@example.com'])
+            ->call('updateProfileInformation')
+            ->assertHasNoErrors();
+
+        $this->assertSame('New Name', $user->fresh()->name);
+        $this->assertSame('owner@example.com', $user->fresh()->email);
+    }
 }

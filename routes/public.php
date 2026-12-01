@@ -46,3 +46,14 @@ Route::get('/plans', [PageController::class, 'plans'])->name('intel.plans');
 Route::get('/ecosystem', [PageController::class, 'ecosystem'])->name('intel.ecosystem');
 Route::get('/go/{kind}/{slug}', GoController::class)->where(['kind' => '[a-z-]+', 'slug' => '[a-z0-9-]+'])->name('intel.go');
 Route::get('/sitemap.xml', [PageController::class, 'sitemap'])->name('intel.sitemap');
+
+// RFC 9116 (EA-1, O-04). Same contact and policy as the rest of the InfoDot ecosystem; served by a route because the
+// host's docroot is not the app's public/ folder.
+Route::get('/.well-known/security.txt', fn () => response(implode("\n", [
+    '# Dot.Analytics vulnerability disclosure (RFC 9116). Part of the InfoDot ecosystem.',
+    'Contact: '.config('analytics.security_contact', 'mailto:privacy@infodot.co.za'),
+    'Policy: '.config('analytics.security_policy', 'https://infodot.co.za/security'),
+    'Expires: '.config('analytics.security_txt_expires', '2027-12-01T00:00:00.000Z'),
+    'Preferred-Languages: en',
+    'Canonical: '.url('/.well-known/security.txt'),
+])."\n", 200, ['Content-Type' => 'text/plain; charset=utf-8']))->name('security.txt');

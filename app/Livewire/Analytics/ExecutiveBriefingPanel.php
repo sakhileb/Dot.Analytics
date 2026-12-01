@@ -3,6 +3,7 @@
 namespace App\Livewire\Analytics;
 
 use App\Actions\Analytics\GenerateExecutiveBriefingAction;
+use App\Livewire\Concerns\ThrottlesAiActions;
 use App\Models\DataSource;
 use App\Models\ExecutiveBriefing;
 use Illuminate\Support\Facades\Auth;
@@ -13,6 +14,8 @@ use Livewire\Component;
 
 class ExecutiveBriefingPanel extends Component
 {
+    use ThrottlesAiActions;
+
     public string $period = 'weekly';
 
     public bool $generating = false;
@@ -42,6 +45,10 @@ class ExecutiveBriefingPanel extends Component
     public function generate(): void
     {
         Gate::authorize('generate-briefing');
+
+        if (! $this->allowAiAction('generate')) {
+            return;
+        }
 
         // The period reaches the job and the prompt, so only the three real ones are accepted.
         if (! in_array($this->period, ['daily', 'weekly', 'monthly'], true)) {

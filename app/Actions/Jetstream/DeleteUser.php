@@ -2,6 +2,7 @@
 
 namespace App\Actions\Jetstream;
 
+use App\Actions\Teams\ReleaseCompanyTeam;
 use App\Models\Team;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -13,10 +14,13 @@ class DeleteUser implements DeletesUsers
     /**
      * Create a new action instance.
      */
-    public function __construct(protected DeletesTeams $deletesTeams) {}
+    public function __construct(protected DeletesTeams $deletesTeams, protected ReleaseCompanyTeam $releaseCompanyTeam) {}
 
     /**
      * Delete the given user.
+     *
+     * Their personal team goes with them. A company team they own does NOT: the company's analytics belong to the
+     * company, so an admin takes it over or, with nobody to take over, it is suspended with its data kept (EA-1, D-01).
      */
     public function delete(User $user): void
     {
@@ -24,6 +28,10 @@ class DeleteUser implements DeletesUsers
             $this->deleteTeams($user);
             $user->deleteProfilePhoto();
             $user->tokens->each->delete();
+            $user->notifications()->delete();
+            if (config('session.driver') === 'database') {
+                DB::connection(config('session.connection'))->table(config('session.table', 'sessions'))->where('user_id', $user->id)->delete();
+            }
             $user->delete();
         });
     }
@@ -35,8 +43,14 @@ class DeleteUser implements DeletesUsers
     {
         $user->teams()->detach();
 
-        $user->ownedTeams->each(function (Team $team) {
+        foreach (Team::where('user_id', $user->id)->get() as $team) {
+            if (ReleaseCompanyTeam::isCompanyTeam($team)) {
+                $this->releaseCompanyTeam->release($team, $user);
+
+                continue;
+            }
+
             $this->deletesTeams->delete($team);
-        });
+        }
     }
 }

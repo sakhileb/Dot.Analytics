@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Analytics;
 
+use App\Livewire\Concerns\ThrottlesAiActions;
 use App\Models\Recommendation;
 use App\Services\AiModelRouter;
 use App\Services\IntelligenceEngineService;
@@ -15,6 +16,8 @@ use Livewire\Component;
 
 class RecommendationsPanel extends Component
 {
+    use ThrottlesAiActions;
+
     public bool $generating = false;
 
     public ?string $notice = null;
@@ -31,6 +34,10 @@ class RecommendationsPanel extends Component
     {
         // Generating spends AI budget: owner/admin only.
         Gate::authorize('run-intelligence-engines');
+
+        if (! $this->allowAiAction('generate')) {
+            return;
+        }
 
         $this->generating = true;
         $this->notice = null;

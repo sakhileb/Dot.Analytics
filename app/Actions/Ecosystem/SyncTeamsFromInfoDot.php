@@ -2,10 +2,10 @@
 
 namespace App\Actions\Ecosystem;
 
+use App\Actions\Teams\ReleaseCompanyTeam;
 use App\Models\Team;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 
 /**
  * Applies the companies InfoDot says a person belongs to, on every sign-in.
@@ -160,35 +160,17 @@ class SyncTeamsFromInfoDot
     }
 
     /**
-     * The owner has left the company in InfoDot, so they cannot stay here. An admin takes over. With nobody to take
-     * over the company is suspended: nobody can read it until someone InfoDot lists as owner or admin signs in.
+     * The owner has left the company in InfoDot, so they cannot stay here. An admin takes over; with nobody to take
+     * over the company is suspended (see ReleaseCompanyTeam).
      */
     private function removeOwner(Team $team, User $user): void
     {
-        $heir = $team->users()->wherePivot('role', 'admin')->first();
-
-        if ($heir instanceof User) {
-            $this->handOver($team, $heir, keepPrevious: false);
-        } else {
-            $team->forceFill(['suspended_at' => now()])->save();
-            Log::critical('A company has no owner left and was suspended.', ['team_id' => $team->id]);
-        }
-
-        if ($user->current_team_id === $team->id) {
-            $user->forceFill(['current_team_id' => null])->save();
-        }
+        app(ReleaseCompanyTeam::class)->release($team, $user);
     }
 
     private function handOver(Team $team, User $next, bool $keepPrevious): void
     {
-        $previous = $team->user_id;
-
-        $team->users()->detach($next->id);
-        $team->forceFill(['user_id' => $next->id, 'suspended_at' => null])->save();
-
-        if ($keepPrevious) {
-            $team->users()->syncWithoutDetaching([$previous => ['role' => 'admin']]);
-        }
+        app(ReleaseCompanyTeam::class)->handOver($team, $next, $keepPrevious);
     }
 
     /**

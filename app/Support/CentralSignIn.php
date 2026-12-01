@@ -14,6 +14,15 @@ class CentralSignIn
         return (bool) config('dotsso.enabled') && ! (bool) config('dotsso.allow_local_login');
     }
 
+    /**
+     * InfoDot owns who a person is whenever the central sign-in is configured, even while the break-glass local sign-in
+     * is on: the email address is how the two systems recognise the same person, so it is changed in InfoDot only.
+     */
+    public static function identityIsCentral(): bool
+    {
+        return (bool) config('dotsso.enabled') || (bool) config('ecosystem.sso_only');
+    }
+
     public static function login(): string
     {
         return self::active() ? route('dotsso.login') : route('login');

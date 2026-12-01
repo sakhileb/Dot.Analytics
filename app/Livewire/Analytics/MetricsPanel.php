@@ -8,6 +8,7 @@ use App\Services\Metrics\MetricReader;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 /**
@@ -26,6 +27,8 @@ class MetricsPanel extends Component
 
     public string $selectedKey = '';
 
+    /** Only setDays() changes the range, so a crafted update cannot ask for any other window (EA-1, S-10). */
+    #[Locked]
     public int $days = 30;
 
     /** Opens on a metric with an open anomaly alert if there is one, else the first with data. */

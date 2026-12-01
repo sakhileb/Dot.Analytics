@@ -206,7 +206,7 @@ class MyLibraryTest extends TestCase
         $this->actingAs($user)->post('/me/watch', ['kind' => 'industry', 'key' => 'energy']);
         $user->libraryAlerts()->create(['kind' => 'development', 'ref' => 'x', 'title' => 'T', 'href' => 'https://example.test/']);
 
-        $this->actingAs($user)->get('/me/export')->assertOk()->assertJsonPath('watching.0.key', 'energy')->assertJsonPath('alerts.0.title', 'T');
+        $this->actingAs($user)->get('/me/export')->assertOk()->assertJsonPath('library.watching.0.key', 'energy')->assertJsonPath('library.alerts.0.title', 'T')->assertJsonStructure(['account' => ['email', 'infodot_user_uuid'], 'companies', 'invitations', 'activity_log', 'notifications', 'reports_written', 'dashboards_written']);
 
         $this->actingAs($user)->delete('/me/data', ['confirm' => 'nope'])->assertSessionHasErrors('confirm');
         $this->assertSame(1, $user->libraryWatches()->count());

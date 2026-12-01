@@ -20,7 +20,8 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => explode(',', env('CORS_ALLOWED_ORIGINS', '*')),
+    // Browsers may call the API only from this app's own address unless the host names others (EA-1, S-04).
+    'allowed_origins' => array_values(array_filter(explode(',', (string) env('CORS_ALLOWED_ORIGINS', (string) env('APP_URL', ''))))),
 
     'allowed_origins_patterns' => [],
 

@@ -30,6 +30,10 @@
         </div>
     </div>
 
+    @error('generate')
+        <p class="mb-3" role="alert" style="font-size:0.75rem;color:var(--gold-soft);" data-testid="generate-error">{{ $message }}</p>
+    @enderror
+
     @if(! $this->briefing)
         <div class="text-center py-10 rounded-xl" style="border:1px dashed var(--line);">
             @if(! $this->hasData)

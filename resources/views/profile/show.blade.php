@@ -37,7 +37,11 @@
                 <x-section-border />
 
                 <div class="mt-10 sm:mt-0">
-                    @livewire('profile.delete-user-form')
+                    @if (App\Support\CentralSignIn::identityIsCentral())
+                        @livewire('profile.delete-central-account-form')
+                    @else
+                        @livewire('profile.delete-user-form')
+                    @endif
                 </div>
             @endif
         </div>

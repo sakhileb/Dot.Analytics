@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Http\Middleware\EnsureCompanyEntitled;
+use App\Http\Middleware\ReverifyWithInfoDot;
 use App\Models\DataSource;
 use App\Models\User;
 use App\Observers\DataSourceObserver;
@@ -53,7 +54,8 @@ class AppServiceProvider extends ServiceProvider
         $this->prepareIntelligenceStore();
 
         // R-50: Livewire updates from a page in the signed-in area carry that page's entitlement check with them.
-        Livewire::addPersistentMiddleware([EnsureCompanyEntitled::class]);
+        // The InfoDot re-check rides along too, so a page left polling cannot outlive the working-day window (EA-1, S-02).
+        Livewire::addPersistentMiddleware([ReverifyWithInfoDot::class, EnsureCompanyEntitled::class]);
 
         // Register model observer for audit logging and domain events
         DataSource::observe(DataSourceObserver::class);

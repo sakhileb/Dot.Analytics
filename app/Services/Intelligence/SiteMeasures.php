@@ -32,7 +32,7 @@ class SiteMeasures
             && $request->isMethod('GET') && $status === 200
             && $agent !== '' && ! preg_match(self::BOTS, $agent)
             && ! in_array($request->headers->get('Sec-Purpose'), ['prefetch', 'prefetch;prerender'], true)
-            && ! in_array($request->path(), ['sitemap.xml', 'robots.txt'], true)
+            && ! in_array($request->path(), ['sitemap.xml', 'robots.txt', '.well-known/security.txt'], true)
             && ! str_ends_with($request->path(), '.csv');
     }
 
@@ -81,6 +81,8 @@ class SiteMeasures
         return [
             'visitor_days' => $db->table('visitor_days')->where('day', '<', now()->subDays(8)->toDateString())->delete(),
             'search_log' => $db->table('search_log')->where('day', '<', now()->subDays(90)->toDateString())->delete(),
+            // A salt is kept only while its week's hashes are: once it is gone nothing can relate a hash to a visitor.
+            'visitor_salts' => $db->table('visitor_salts')->where('created_at', '<', now()->subDays(8))->delete(),
         ];
     }
 
@@ -109,9 +111,26 @@ class SiteMeasures
 
     private function visitor(Request $request): string
     {
-        $week = now()->format('o-\WW');
-        $salt = hash_hmac('sha256', 'visitors:'.$week, (string) config('app.key'));
+        return substr(hash_hmac('sha256', $request->ip().'|'.$request->userAgent(), $this->weeklySalt()), 0, 40);
+    }
 
-        return substr(hash_hmac('sha256', $request->ip().'|'.$request->userAgent(), $salt), 0, 40);
+    /**
+     * A random salt for the ISO week, made on the week's first counted visit and deleted with the week's hashes. It is
+     * never derived from anything that outlives the week (EA-1, D-03).
+     */
+    private function weeklySalt(): string
+    {
+        $week = now()->format('o-\WW');
+        $db = $this->connection();
+
+        $salt = $db->table('visitor_salts')->where('week', $week)->value('salt');
+
+        if ($salt === null) {
+            // Only the week's first visit writes; two first visits at once both read the one row that won.
+            $db->table('visitor_salts')->insertOrIgnore(['week' => $week, 'salt' => bin2hex(random_bytes(32)), 'created_at' => now()]);
+            $salt = $db->table('visitor_salts')->where('week', $week)->value('salt');
+        }
+
+        return (string) $salt;
     }
 }

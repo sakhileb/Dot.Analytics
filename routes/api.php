@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\V1\MetricsController;
 use App\Http\Controllers\Api\V1\PlatformController;
 use App\Http\Controllers\Api\V1\ReportController;
 use App\Http\Controllers\Api\V1\SavedReportController;
+use App\Http\Middleware\TokenCan as Can;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -36,6 +37,8 @@ Route::get('/user', fn (Request $request) => $request->user())
 Route::post('/ingest/snapshots', IngestSnapshotController::class)->middleware('throttle:analytics-ingest-edge')->name('api.ingest.snapshots');
 
 // ─── API v1 — requires Sanctum token ─────────────────────────────────────────
+// Writes also need the token to carry the matching ability: a "read" token can only read (EA-1, S-04). The team role
+// is still checked inside each controller.
 Route::prefix('v1')
     ->middleware(['auth:sanctum', 'throttle:analytics-api'])
     ->group(function () {
@@ -45,7 +48,7 @@ Route::prefix('v1')
             Route::get('engines', [IntelligenceController::class, 'engines']);
             Route::get('insights', [IntelligenceController::class, 'insights']);
             Route::post('run', [IntelligenceController::class, 'run'])
-                ->middleware('throttle:analytics-ai');
+                ->middleware(['throttle:analytics-ai', Can::to('create')]);
         });
 
         // Platform catalog & connections
@@ -53,9 +56,9 @@ Route::prefix('v1')
             Route::get('/', [PlatformController::class, 'catalog']);
             Route::get('connected', [PlatformController::class, 'connected']);
             Route::get('{platform}', [PlatformController::class, 'show']);
-            Route::post('{platform}/connect', [PlatformController::class, 'connect']);
-            Route::post('{platform}/webhook-secret', [PlatformController::class, 'rotateWebhookSecret']);
-            Route::delete('{platform}', [PlatformController::class, 'disconnect']);
+            Route::post('{platform}/connect', [PlatformController::class, 'connect'])->middleware(Can::to('create'));
+            Route::post('{platform}/webhook-secret', [PlatformController::class, 'rotateWebhookSecret'])->middleware(Can::to('update'));
+            Route::delete('{platform}', [PlatformController::class, 'disconnect'])->middleware(Can::to('delete'));
         });
 
         // Metrics
@@ -74,17 +77,17 @@ Route::prefix('v1')
 
         // Webhook ingest — higher rate limit for platform data pushes
         Route::prefix('ingest')->middleware('throttle:analytics-ingest')->group(function () {
-            Route::post('{platform}', [IngestController::class, 'receive']);
+            Route::post('{platform}', [IngestController::class, 'receive'])->middleware(Can::to('create'));
             Route::get('{platform}/ping', [IngestController::class, 'ping']);
         });
 
         // Saved report definitions & run history
         Route::prefix('saved-reports')->group(function () {
             Route::get('/', [SavedReportController::class, 'index']);
-            Route::post('/', [SavedReportController::class, 'store']);
-            Route::post('{id}/run', [SavedReportController::class, 'run']);
+            Route::post('/', [SavedReportController::class, 'store'])->middleware(Can::to('create'));
+            Route::post('{id}/run', [SavedReportController::class, 'run'])->middleware(Can::to('create'));
             Route::get('{id}/runs', [SavedReportController::class, 'runs']);
-            Route::delete('{id}', [SavedReportController::class, 'destroy']);
+            Route::delete('{id}', [SavedReportController::class, 'destroy'])->middleware(Can::to('delete'));
         });
 
         // Detailed health diagnostics (auth required for sensitive data)

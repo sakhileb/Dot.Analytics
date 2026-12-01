@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Laravel\Sanctum\PersonalAccessToken;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -17,7 +18,7 @@ class ReverifyWithInfoDot
 
     public function handle(Request $request, Closure $next): Response
     {
-        if (! config('ecosystem.sso_only') || $request->bearerToken() || ! $request->user()) {
+        if (! config('ecosystem.sso_only') || ! $request->user() || self::authenticatedByToken($request)) {
             return $next($request);
         }
 
@@ -32,5 +33,14 @@ class ReverifyWithInfoDot
         }
 
         return $next($request);
+    }
+
+    /**
+     * Only a real personal access token skips the check. A bearer header alone proves nothing: Sanctum authenticates a
+     * browser session first, so "session cookie + any Authorization: Bearer" used to skip the re-check (EA-1, S-02).
+     */
+    private static function authenticatedByToken(Request $request): bool
+    {
+        return $request->user()?->currentAccessToken() instanceof PersonalAccessToken;
     }
 }
