@@ -40,8 +40,10 @@ return [
             'foreign_key_constraints' => env('DB_FOREIGN_KEYS', true),
             // Web requests and cron workers share one file: wait for a write to finish rather than fail.
             'busy_timeout' => (int) env('DB_BUSY_TIMEOUT', 15000),
-            'journal_mode' => null,
-            'synchronous' => null,
+            // WAL lets the web, the scheduler and the queue worker read while one of them writes; NORMAL is the safe
+            // pairing for WAL (a power cut can lose the last commit, never corrupt the file). Same as the intel store.
+            'journal_mode' => env('DB_JOURNAL_MODE', 'wal'),
+            'synchronous' => env('DB_SYNCHRONOUS', 'normal'),
             // Take the write lock at the start: a deferred transaction that upgrades later fails at once, whatever the wait.
             'transaction_mode' => 'IMMEDIATE',
         ],
