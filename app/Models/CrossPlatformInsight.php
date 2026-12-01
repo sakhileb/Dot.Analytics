@@ -21,6 +21,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $status
  * @property array|null $supporting_metrics
  * @property array|null $provenance Snapshot ids / window / engine run the insight was derived from
+ * @property string|null $dedupe_key Same pattern, same key (CrossPlatformIntelligenceService::dedupeKey)
  */
 class CrossPlatformInsight extends Model
 {
@@ -29,7 +30,7 @@ class CrossPlatformInsight extends Model
     protected $fillable = [
         'team_id', 'title', 'narrative', 'platforms_involved',
         'entities_involved', 'insight_type', 'confidence', 'severity',
-        'status', 'supporting_metrics', 'provenance',
+        'status', 'supporting_metrics', 'provenance', 'dedupe_key',
     ];
 
     protected $casts = [

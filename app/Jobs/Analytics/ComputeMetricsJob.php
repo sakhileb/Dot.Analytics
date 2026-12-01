@@ -8,6 +8,8 @@ use App\Services\Metrics\MetricAnomalyDetector;
 use Illuminate\Contracts\Queue\ShouldBeUniqueUntilProcessing;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Support\Facades\Log;
+use Throwable;
 
 /**
  * Refreshes one team's computed metrics and anomaly alerts right after a new snapshot arrives, so a
@@ -40,5 +42,15 @@ class ComputeMetricsJob implements ShouldBeUniqueUntilProcessing, ShouldQueue
             $compute->forTeam($team);
             $detector->detectForTeam($team);
         }
+    }
+
+    /** Every attempt failed: say so in the log (exception class only, never its message or payload). */
+    public function failed(?Throwable $exception = null): void
+    {
+        Log::warning('Metrics job failed.', [
+            'job' => class_basename($this),
+            'team_id' => $this->teamId,
+            'exception' => $exception ? class_basename($exception) : null,
+        ]);
     }
 }

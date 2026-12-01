@@ -10,6 +10,8 @@ use App\Services\Metrics\MetricsContextBuilder;
 use App\Services\Notifications\TeamNotifier;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Support\Facades\Log;
+use Throwable;
 
 /**
  * Generates an AI-powered executive intelligence briefing for a team.
@@ -135,6 +137,31 @@ PROMPT;
         // Only a briefing that was really written gets here (every unavailable path returned
         // above), and the job returns early for one that is already ready, so this is once.
         app(TeamNotifier::class)->briefingReady($briefing->refresh());
+    }
+
+    /**
+     * Every attempt failed: a briefing left "generating" would spin forever on the dashboard, so it becomes
+     * unavailable with a reason (exception class only, never its message).
+     */
+    public function failed(?Throwable $exception = null): void
+    {
+        $briefing = ExecutiveBriefing::withoutGlobalScopes()
+            ->where('team_id', $this->teamId)
+            ->where('period', $this->period)
+            ->where('period_date', $this->periodDate ?: now()->toDateString())
+            ->where('status', 'generating')
+            ->first();
+
+        if ($briefing) {
+            $this->markUnavailable($briefing, 'The briefing could not be generated this time; it will be tried again on the next run.');
+        }
+
+        Log::warning('Executive briefing job failed.', [
+            'job' => class_basename($this),
+            'team_id' => $this->teamId,
+            'period' => $this->period,
+            'exception' => $exception ? class_basename($exception) : null,
+        ]);
     }
 
     private function markUnavailable(ExecutiveBriefing $briefing, string $reason): void

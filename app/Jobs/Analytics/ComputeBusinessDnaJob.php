@@ -7,6 +7,8 @@ use App\Models\Team;
 use App\Services\BusinessDnaService;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Support\Facades\Log;
+use Throwable;
 
 class ComputeBusinessDnaJob implements ShouldQueue
 {
@@ -42,5 +44,15 @@ class ComputeBusinessDnaJob implements ShouldQueue
             $profile->confidence_score,
             $previous,
         );
+    }
+
+    /** Every attempt failed: say so in the log (exception class only, never its message or payload). */
+    public function failed(?Throwable $exception = null): void
+    {
+        Log::warning('Business DNA job failed.', [
+            'job' => class_basename($this),
+            'team_id' => $this->teamId,
+            'exception' => $exception ? class_basename($exception) : null,
+        ]);
     }
 }
