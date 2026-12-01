@@ -77,3 +77,8 @@ Schedule::command('library:digest weekly')->weeklyOn(1, '05:00')->withoutOverlap
 
 // Retention: weekly visitor hashes after eight days, questions after ninety, run records and closed issues after ninety.
 Schedule::command('intelligence:prune')->dailyAt('01:30')->withoutOverlapping(30)->name('intelligence-prune');
+
+// Liveness (audit O-02): every minute the scheduler records that it ran and queues a QueueHeartbeat, which records that
+// the worker ran. GET /up/scheduler answers 503 once either is stale. The name contains "heartbeat", so it keeps
+// running while config('dot_cron.essential_only') pauses everything else.
+Schedule::command('dot:heartbeat')->everyMinute()->description('Scheduler and queue heartbeat');

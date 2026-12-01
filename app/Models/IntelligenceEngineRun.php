@@ -11,6 +11,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $id
  * @property int $team_id
  * @property string $engine
+ * @property string|null $run_key One queued run across its retries (RunIntelligenceEngineJob)
+ * @property array|null $ai_candidates The model's parsed answer, kept only until the run finishes
  * @property string $status running|completed|skipped|no_data|failed
  * @property string|null $status_reason
  * @property array|null $provenance
@@ -27,12 +29,13 @@ class IntelligenceEngineRun extends Model
     protected $fillable = [
         'team_id', 'engine', 'status', 'platforms_consumed',
         'insights_generated', 'metrics_computed', 'started_at', 'completed_at',
-        'status_reason', 'provenance',
+        'status_reason', 'provenance', 'run_key', 'ai_candidates',
     ];
 
     protected $casts = [
         'platforms_consumed' => 'array',
         'provenance' => 'array',
+        'ai_candidates' => 'array',
         'started_at' => 'datetime',
         'completed_at' => 'datetime',
     ];
