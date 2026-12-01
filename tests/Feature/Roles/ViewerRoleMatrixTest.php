@@ -268,6 +268,9 @@ class ViewerRoleMatrixTest extends TestCase
     #[DataProvider('apiReads')]
     public function test_every_member_reads_the_same_api_and_nothing_secret_leaves(string $path): void
     {
+        // Bodies are compared byte for byte, and some carry generated_at: a slow run crossed a second (CI, 2026-12-01).
+        $this->freezeSecond();
+
         $r = $this->fresh();
         $path = str_replace('{report}', (string) $r['report']->id, $path);
 
