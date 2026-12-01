@@ -71,6 +71,8 @@ class TeamPolicy
      */
     public function delete(User $user, Team $team): bool
     {
-        return $user->ownsTeam($team);
+        // A team that mirrors an InfoDot business is closed in InfoDot, never here: deleting it here would wipe the
+        // company's whole analytics history for every member, and the next sign-in would recreate it empty (EA-1, S-03).
+        return $user->ownsTeam($team) && blank($team->infodot_team_uuid);
     }
 }

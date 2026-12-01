@@ -62,7 +62,12 @@
         <!-- Email -->
         <div class="col-span-6 sm:col-span-4">
             <x-label for="email" value="{{ __('Email') }}" />
-            <x-input id="email" type="email" class="mt-1 block w-full" wire:model="state.email" required autocomplete="username" />
+            @if (App\Support\CentralSignIn::identityIsCentral())
+                <x-input id="email" type="email" class="mt-1 block w-full" value="{{ $this->user->email }}" readonly aria-describedby="email-managed" autocomplete="username" />
+                <p id="email-managed" class="mt-2 text-sm text-gray-600 dark:text-gray-400">{{ __('Your email address is managed by your InfoDot account. Change it in InfoDot.') }}</p>
+            @else
+                <x-input id="email" type="email" class="mt-1 block w-full" wire:model="state.email" required autocomplete="username" />
+            @endif
             <x-input-error for="email" class="mt-2" />
 
             @if (Laravel\Fortify\Features::enabled(Laravel\Fortify\Features::emailVerification()) && ! $this->user->hasVerifiedEmail())

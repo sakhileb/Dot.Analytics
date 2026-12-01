@@ -398,6 +398,18 @@ class InfoDotTeamSyncTest extends TestCase
         $this->assertGuest('web');
     }
 
+    public function test_a_bearer_header_does_not_skip_the_reverification_of_a_browser_session(): void
+    {
+        config(['ecosystem.sso_only' => true, 'ecosystem.reverify_hours' => 12]);
+        $user = User::factory()->withPersonalTeam()->create();
+
+        $this->actingAs($user)->withSession([ReverifyWithInfoDot::VERIFIED_AT => now()->subHours(13)->getTimestamp()])
+            ->withHeader('Authorization', 'Bearer not-a-token')
+            ->get('/dashboard')->assertRedirect(route('login'));
+
+        $this->assertGuest('web');
+    }
+
     public function test_a_wildcard_key_is_not_a_way_into_a_browser_session(): void
     {
         $user = User::factory()->withPersonalTeam()->create();
