@@ -47,10 +47,37 @@ The deploy installs two cron lines in the account's shared crontab (marker `# do
 (metrics hourly, intelligence engines every six hours, briefings, DNA, scheduled reports) and a cron-driven
 `queue:work --stop-when-empty`. Without them the dashboards go stale silently.
 
+**Essential-only cron.** While `DOT_CRON_ESSENTIAL_ONLY` is true (the default, owner order 2026-11-27; see
+`config/dot_cron.php`), `schedule:run` skips every job except email/notification work (`library:digest`), the
+queue worker and the heartbeat. `php artisan dot:cron-status` lists what runs and what is paused. To run everything:
+`DOT_CRON_ESSENTIAL_ONLY=false` in the host `.env`, then `php artisan config:cache`.
+
+**Heartbeat.** `dot:heartbeat` runs every minute (kept under essential-only) and queues a worker heartbeat;
+`GET /up/scheduler` answers 200 with the scheduler and queue ages and the queue depth, or 503 once the scheduler is
+older than 180 s or the queue older than 600 s. See [runbook.md](runbook.md) section 5.
+
+## Backups taken by a deploy
+
+Before anything changes, the deploy writes to the home folder, owner-only (`umask 077`, `chmod 600`), newest three
+of each kept:
+
+- `~/dot-analytics-<mode>-<stamp>.tgz`: the app folder with `.env` and uploads, but **without** `vendor/`,
+  `node_modules/`, `public/build` and the live `*.sqlite`, `*-wal`, `*-shm` files (a tar of a database being written is
+  not a consistent copy).
+- Right after `artisan down`: `~/dot-analytics-<mode>-<stamp>.main.sqlite` and `.intel.sqlite`, consistent copies of
+  the main database and the intelligence store made with `sqlite3 .backup` (or `VACUUM INTO` through PHP when the
+  host has no `sqlite3`). Each must pass `PRAGMA integrity_check`, or the deploy stops with the site down.
+
+The host checks out exactly the run's commit (`github.sha`) and refuses one that is not on the trunk. The main SQLite
+file runs in WAL (`DB_JOURNAL_MODE`, default `wal`; `DB_SYNCHRONOUS`, default `normal`); the deploy switches it while
+the site is down and reports the mode. Restore steps: [runbook.md](runbook.md) sections 3 and 4.
+
 ## Known limits
 
 - Reverb cannot run on shared cPanel; live "engine completed" pushes are off, the notification bell and briefing
   panel poll instead.
 - SQLite is single-writer. Move to MySQL/PostgreSQL when ingest volume grows (set `DB_*` in the host `.env`).
 - A failure after maintenance mode starts leaves the site down on purpose; fix and re-run, or restore the rollback
-  copy and run `php artisan up`.
+  copy and run `php artisan up` ([runbook.md](runbook.md)).
+- `trustProxies` is not configured on purpose (Apache sees the real client); read runbook section 8 before putting a
+  proxy or CDN in front.
