@@ -46,8 +46,9 @@ class BusinessDnaService
             return $existing;
         }
 
-        $profile = $existing ?? new BusinessDnaProfile(['team_id' => $team->id]);
-        $profile->fill([
+        // One profile per team (unique index on team_id): update in place, and if two runs race to create the first
+        // one, the loser updates the winner's row instead of failing.
+        return BusinessDnaProfile::withoutGlobalScopes()->updateOrCreate(['team_id' => $team->id], [
             'operational_patterns' => $dna['operational_patterns'],
             'seasonal_trends' => $dna['seasonal_trends'] ?? null,
             'risk_tolerance' => $dna['risk_tolerance'] ?? null,
@@ -59,9 +60,6 @@ class BusinessDnaService
             'confidence_score' => $this->calculateConfidence($signals),
             'last_computed_at' => Carbon::now(),
         ]);
-        $profile->save();
-
-        return $profile;
     }
 
     /**
