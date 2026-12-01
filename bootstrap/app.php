@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\SchedulerProbeController;
 use App\Http\Middleware\CachePublicPage;
 use App\Http\Middleware\CountVisit;
 use App\Http\Middleware\RefuseLocalSignIn;
@@ -26,6 +27,10 @@ return Application::configure(basePath: dirname(__DIR__))
 
             // A person's own library: watching, saving, alerts and email. Signed in, never cached, strict policy.
             Route::middleware('web')->group(base_path('routes/me.php'));
+
+            // Liveness of the cron scheduler and queue worker (audit O-02). Public like /up, throttled, no session and no
+            // page cache, counts and ages only. See docs/runbook.md.
+            Route::middleware('throttle:60,1')->get('/up/scheduler', SchedulerProbeController::class)->name('up.scheduler');
         },
     )
     // Listeners are mapped explicitly in EventServiceProvider. Leaving framework
