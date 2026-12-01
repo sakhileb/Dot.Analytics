@@ -92,6 +92,31 @@ class SiteMeasuresTest extends TestCase
         $this->assertContains($first, $hashes);
     }
 
+    public function test_the_weekly_salt_is_random_and_not_derived_from_the_app_key(): void
+    {
+        $this->visit('/', self::HUMAN, '203.0.113.77');
+        $stored = $this->db()->table('visitor_days')->value('hash');
+
+        $week = now()->format('o-\\WW');
+        $keyDerived = hash_hmac('sha256', 'visitors:'.$week, (string) config('app.key'));
+        $this->assertNotSame(substr(hash_hmac('sha256', '203.0.113.77|'.self::HUMAN, $keyDerived), 0, 40), $stored);
+
+        $salt = $this->db()->table('visitor_salts')->where('week', $week)->value('salt');
+        $this->assertSame(64, strlen((string) $salt));
+    }
+
+    public function test_a_weeks_salt_is_deleted_with_its_hashes(): void
+    {
+        $this->visit();
+        $this->assertSame(1, $this->db()->table('visitor_salts')->count());
+
+        $this->travelTo(now()->addDays(9));
+        app(SiteMeasures::class)->prune();
+
+        $this->assertSame(0, $this->db()->table('visitor_salts')->count());
+        $this->assertSame(0, $this->db()->table('visitor_days')->count());
+    }
+
     public function test_nothing_that_identifies_a_person_is_stored(): void
     {
         $this->visit('/', self::HUMAN, '203.0.113.77');

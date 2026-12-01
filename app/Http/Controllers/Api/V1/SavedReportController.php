@@ -105,8 +105,10 @@ class SavedReportController extends BaseApiController
             ]);
         } catch (\Throwable $e) {
             $run->update(['status' => 'failed', 'completed_at' => now()]);
+            report($e);
 
-            return $this->error('Report run failed: '.$e->getMessage(), 500);
+            // The detail goes to the log, never to the caller (EA-1, S-07).
+            return $this->error('Report run failed.', 500);
         }
 
         return $this->success(['run' => $run, 'output' => $output]);

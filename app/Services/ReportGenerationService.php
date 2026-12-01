@@ -128,13 +128,21 @@ HTML;
         };
     }
 
+    /** Rows per report: 500 unless asked, never more than 5,000 and never "no limit" (EA-1, S-07 / P-03). */
+    public const MAX_ROWS = 5000;
+
+    public static function rowLimit(array $options): int
+    {
+        return max(1, min(self::MAX_ROWS, (int) ($options['limit'] ?? 500)));
+    }
+
     private function insightsData(Team $team, array $options): array
     {
         $headers = ['Title', 'Type', 'Severity', 'Confidence', 'Platforms', 'Status', 'Discovered At'];
         $rows = CrossPlatformInsight::where('team_id', $team->id)
             ->when($options['status'] ?? null, fn ($q, $s) => $q->where('status', $s))
             ->orderByDesc('created_at')
-            ->limit($options['limit'] ?? 500)
+            ->limit(self::rowLimit($options))
             ->get()
             ->map(fn ($i) => [
                 $i->title,
@@ -154,7 +162,7 @@ HTML;
         $headers = ['Title', 'Severity', 'Status', 'Description', 'Triggered At', 'Resolved At'];
         $rows = AnalyticsAlert::where('team_id', $team->id)
             ->orderByDesc('triggered_at')
-            ->limit($options['limit'] ?? 500)
+            ->limit(self::rowLimit($options))
             ->get()
             ->map(fn ($a) => [
                 $a->title,
@@ -173,7 +181,7 @@ HTML;
         $headers = ['Title', 'Engine', 'Priority', 'Status', 'Rationale', 'Created At'];
         $rows = Recommendation::where('team_id', $team->id)
             ->orderByDesc('created_at')
-            ->limit($options['limit'] ?? 500)
+            ->limit(self::rowLimit($options))
             ->get()
             ->map(fn ($r) => [
                 $r->title,
@@ -194,7 +202,7 @@ HTML;
             ->with('metricDefinition')
             ->when($options['period'] ?? null, fn ($q, $p) => $q->where('period', $p))
             ->orderByDesc('period_date')
-            ->limit($options['limit'] ?? 500)
+            ->limit(self::rowLimit($options))
             ->get()
             ->map(fn ($m) => [
                 $m->metricDefinition?->label,
