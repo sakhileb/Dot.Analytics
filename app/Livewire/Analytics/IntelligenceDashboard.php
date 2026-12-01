@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Analytics;
 
+use App\Livewire\Concerns\ThrottlesAiActions;
 use App\Models\AnalyticsAlert;
 use App\Models\DataSource;
 use App\Models\Recommendation;
@@ -16,6 +17,8 @@ use Livewire\Component;
 
 class IntelligenceDashboard extends Component
 {
+    use ThrottlesAiActions;
+
     public string $intelligenceQuery = '';
 
     public string $queryAnswer = '';
@@ -76,6 +79,10 @@ class IntelligenceDashboard extends Component
         // Every answer is an AI call: not for the read-only viewer. Checked before
         // anything is built or sent.
         Gate::authorize('ask-intelligence');
+
+        if (! $this->allowAiAction('intelligenceQuery')) {
+            return;
+        }
 
         $this->queryLoading = true;
 

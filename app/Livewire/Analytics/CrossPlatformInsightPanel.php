@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Analytics;
 
+use App\Livewire\Concerns\ThrottlesAiActions;
 use App\Models\CrossPlatformInsight;
 use App\Models\DataSource;
 use App\Models\IntelligenceEngineRun;
@@ -21,6 +22,8 @@ use Livewire\Component;
  */
 class CrossPlatformInsightPanel extends Component
 {
+    use ThrottlesAiActions;
+
     public string $filterType = '';
 
     public string $filterSeverity = '';
@@ -70,6 +73,10 @@ class CrossPlatformInsightPanel extends Component
         Gate::authorize('run-intelligence-engines');
 
         $this->running = true;
+
+        if (! $this->allowAiAction('runEngines')) {
+            return;
+        }
 
         $runs = app(CrossPlatformIntelligenceService::class)->runAllForTeam(Auth::user()->currentTeam);
 

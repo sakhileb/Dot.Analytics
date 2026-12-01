@@ -32,7 +32,7 @@ class SiteMeasures
             && $request->isMethod('GET') && $status === 200
             && $agent !== '' && ! preg_match(self::BOTS, $agent)
             && ! in_array($request->headers->get('Sec-Purpose'), ['prefetch', 'prefetch;prerender'], true)
-            && ! in_array($request->path(), ['sitemap.xml', 'robots.txt'], true)
+            && ! in_array($request->path(), ['sitemap.xml', 'robots.txt', '.well-known/security.txt'], true)
             && ! str_ends_with($request->path(), '.csv');
     }
 
