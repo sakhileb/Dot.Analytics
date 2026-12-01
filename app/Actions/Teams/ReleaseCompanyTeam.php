@@ -16,13 +16,14 @@ class ReleaseCompanyTeam
 {
     public function release(Team $team, User $leaving): void
     {
-        $heir = $team->users()
+        $heirId = $team->users()
             ->wherePivot('role', 'admin')
             ->whereKeyNot($leaving->id)
             ->orderBy('users.id')
-            ->first();
+            ->value('users.id');
+        $heir = $heirId !== null ? User::find($heirId) : null;
 
-        if ($heir instanceof User) {
+        if ($heir !== null) {
             $this->handOver($team, $heir, keepPrevious: false);
         } else {
             $team->forceFill(['suspended_at' => now()])->save();

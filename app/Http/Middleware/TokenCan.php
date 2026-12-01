@@ -20,8 +20,7 @@ class TokenCan
 
     public function handle(Request $request, Closure $next, string $ability): Response
     {
-        $user = $request->user();
-        $token = $user && method_exists($user, 'currentAccessToken') ? $user->currentAccessToken() : null;
+        $token = $request->user()?->currentAccessToken();
 
         if ($token instanceof PersonalAccessToken && ! $token->can($ability)) {
             return response()->json(['message' => 'This API token is not allowed to do that.'], 403);

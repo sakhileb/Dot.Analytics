@@ -41,8 +41,6 @@ class ReverifyWithInfoDot
      */
     private static function authenticatedByToken(Request $request): bool
     {
-        $user = $request->user();
-
-        return method_exists($user, 'currentAccessToken') && $user->currentAccessToken() instanceof PersonalAccessToken;
+        return $request->user()?->currentAccessToken() instanceof PersonalAccessToken;
     }
 }

@@ -43,14 +43,14 @@ class DeleteUser implements DeletesUsers
     {
         $user->teams()->detach();
 
-        $user->ownedTeams->each(function (Team $team) use ($user) {
+        foreach (Team::where('user_id', $user->id)->get() as $team) {
             if (ReleaseCompanyTeam::isCompanyTeam($team)) {
                 $this->releaseCompanyTeam->release($team, $user);
 
-                return;
+                continue;
             }
 
             $this->deletesTeams->delete($team);
-        });
+        }
     }
 }
