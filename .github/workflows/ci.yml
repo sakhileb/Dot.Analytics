@@ -131,6 +131,71 @@ jobs:
       - name: Check for known vulnerabilities
         run: composer audit
 
+  # EA-5 (U-02): axe-core (WCAG 2.2 A and AA) on the real pages, signed in and signed out, in both colour schemes and at
+  # phone and desktop width, against a scratch SQLite database with the seeded demo company and a throwaway local account.
+  # Serious or critical findings fail the run. Playwright and axe are installed here only (--no-save): the application's own
+  # dependencies do not change.
+  accessibility:
+    name: Accessibility (axe)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          tools: composer:v2
+          coverage: none
+          extensions: sqlite3, pdo_sqlite, mbstring, intl, bcmath, curl, zip, gd
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Prepare the app on a scratch database
+        run: |
+          cp .env.example .env
+          composer install --no-interaction --prefer-dist --no-progress
+          sed -i 's/^APP_ENV=.*/APP_ENV=local/; s/^DB_CONNECTION=.*/DB_CONNECTION=sqlite/; /^DB_DATABASE=/d; /^DB_HOST=/d; /^DB_PORT=/d; /^DB_USERNAME=/d; /^DB_PASSWORD=/d; s#^APP_URL=.*#APP_URL=http://127.0.0.1:8000#; s/^MAIL_MAILER=.*/MAIL_MAILER=array/; s/^QUEUE_CONNECTION=.*/QUEUE_CONNECTION=sync/; s/^SESSION_DRIVER=.*/SESSION_DRIVER=file/; s/^CACHE_STORE=.*/CACHE_STORE=file/' .env
+          printf 'DB_DATABASE=%s/database/a11y.sqlite\nINTEL_CONNECTION=sqlite\nDOTSSO_ENABLED=false\nAPP_DEBUG=false\n' "$GITHUB_WORKSPACE" >> .env
+          touch database/a11y.sqlite
+          php artisan key:generate
+          php artisan migrate --force
+          php artisan db:seed --force
+          php artisan db:seed --class=DemoMetricsSeeder --force
+          npm ci --no-audit --no-fund
+          npm run build
+          echo "A11Y_PASSWORD=$(openssl rand -hex 16)" >> "$GITHUB_ENV"
+
+      - name: Throwaway account on the demo company
+        run: |
+          php artisan tinker --execute '
+            $u = App\Models\User::where("email", "test@example.com")->firstOrFail();
+            $u->forceFill(["password" => bcrypt(getenv("A11Y_PASSWORD")), "email_verified_at" => now()])->save();
+            $t = App\Models\Team::where("name", "like", "Demo company%")->firstOrFail();
+            $t->users()->syncWithoutDetaching([$u->id => ["role" => "admin"]]);
+            $u->switchTeam($t);'
+
+      - name: Serve
+        run: |
+          php artisan serve --port=8000 > serve.log 2>&1 &
+          for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:8000/up/scheduler && break; sleep 1; done
+
+      - name: axe scan
+        env:
+          BASE: http://127.0.0.1:8000
+          EMAIL: test@example.com
+          PASSWORD: ${{ env.A11Y_PASSWORD }}
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.49.1 @axe-core/playwright@4.10.1
+          npx playwright install --with-deps chromium
+          node tests/a11y/axe-pages.mjs
+
   build:
     name: Docker Build
     runs-on: ubuntu-latest
