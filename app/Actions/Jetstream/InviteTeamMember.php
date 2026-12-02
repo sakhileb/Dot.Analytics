@@ -27,6 +27,9 @@ class InviteTeamMember implements InvitesTeamMembers
     {
         Gate::forUser($user)->authorize('addTeamMember', $team);
 
+        // EA-8 (E-04): kept in lower case, so "Bob@Example.com" and "bob@example.com" are one invitation and one person.
+        $email = mb_strtolower(trim($email));
+
         $this->validate($team, $email, $role);
 
         InvitingTeamMember::dispatch($team, $email, $role);

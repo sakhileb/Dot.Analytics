@@ -18,8 +18,10 @@ class CriticalAlertTriggered extends TeamNotification
         return (new MailMessage)
             ->subject("Critical alert: {$this->alert->title}")
             ->line($this->excerpt($this->alert->description))
-            ->action('View in Dot.Analytics', route('dashboard'))
-            ->line('You are receiving this because you are a member of the team this critical alert was raised for.');
+            // EA-8 (E-02): the link switches to the company the alert is about (a person may belong to several), and the mail names it.
+            ->action('View in Dot.Analytics', route('notifications.team', ['team' => $this->alert->team_id]))
+            ->line('You are receiving this because you are a member of '.(data_get($this->alert, 'team.name') ?? 'the company').', which this critical alert was raised for.')
+            ->line('To stop these emails, switch off critical-alert email in your preferences: '.route('me.preferences'));
     }
 
     protected function payload(): array

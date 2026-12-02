@@ -19,9 +19,10 @@ class ExecutiveBriefingReady extends TeamNotification
 
         return (new MailMessage)
             ->subject("Your {$this->briefing->period} intelligence briefing is ready")
-            ->line("{$period} briefing for {$this->briefing->period_date}:")
+            ->line((data_get($this->briefing, 'team.name') ? data_get($this->briefing, 'team.name').': ' : '')."{$period} briefing for {$this->briefing->period_date}:")
             ->line($this->excerpt($this->briefing->summary))
-            ->action('View full briefing', route('dashboard'));
+            ->action('View full briefing', route('notifications.team', ['team' => $this->briefing->team_id]))
+            ->line('To stop these emails, switch off briefing email in your preferences: '.route('me.preferences'));
     }
 
     protected function payload(): array

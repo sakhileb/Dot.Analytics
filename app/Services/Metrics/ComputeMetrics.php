@@ -135,7 +135,11 @@ class ComputeMetrics
             ->where('team_id', $team->id)
             ->where('metric_definition_id', $definition->id)
             ->where('period', 'daily')
-            ->whereIn('period_date', array_keys($points))
+            // EA-8 (P-01): on SQLite a date column holds "2026-11-30 00:00:00", so matching it against the plain "2026-11-30" found
+            // nothing and every hourly run tried to INSERT every row again (about 1,200 failing inserts per team, each taking the
+            // write lock). whereDate compares the day on every driver.
+            ->whereDate('period_date', '>=', array_key_first($points))
+            ->whereDate('period_date', '<=', array_key_last($points))
             ->get()
             ->keyBy(fn (ComputedMetric $m) => $m->period_date->toDateString());
 
