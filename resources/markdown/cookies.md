@@ -1,26 +1,27 @@
-_Last updated: 6 August 2026_
+_Last updated: 1 December 2026_
 
-This page explains the cookies Dot.Analytics actually sets. There aren't many — Dot.Analytics doesn't run advertising or analytics trackers on itself, so every cookie below exists to make the platform work, not to profile you or serve you ads.
+This page explains the cookies Dot.Analytics actually sets. The public library sets none at all: you can read every page without a cookie. Only the signed-in workspace uses cookies, and only the two it needs to work. Because they are strictly necessary, no consent banner is shown.
 
 ## Cookies we set
 
 | Cookie | Purpose | Duration |
 |---|---|---|
-| `dot-analytics-session` | Keeps you signed in and remembers your session state as you move around Dot.Analytics. Strictly necessary. | Ends when your session expires or you sign out. |
-| `XSRF-TOKEN` | A security token that protects forms and requests on Dot.Analytics from being forged by another site. Strictly necessary. | Ends when your session expires or you sign out. |
-| `remember_web_...` | Only set if you tick "Remember me" when signing in. Keeps you signed in on that browser after you close it. | Up to 5 years, or until you sign out or clear it. |
+| `dotanalytics-session` | Keeps you signed in and remembers your session state as you move around the workspace. Strictly necessary. | Two hours after your last action, or when you sign out. |
+| `XSRF-TOKEN` | A security token that protects forms and requests from being forged by another site. Strictly necessary. | Two hours after your last action, or when you sign out. |
+
+Both are sent only over HTTPS, and the session cookie cannot be read by scripts on the page. You sign in through InfoDot, so there is no "Remember me" cookie here.
 
 ## What we don't use
 
-Dot.Analytics does not use advertising cookies, third-party analytics or tracking pixels, or cross-site marketing cookies on its own pages. (This is separate from the analytics *product* Dot.Analytics provides for your team's connected platforms, which is not cookie-based.)
+Dot.Analytics does not use advertising cookies, third-party analytics, tracking pixels or cross-site marketing cookies. The library counts visits without cookies, as the [Privacy Policy](/privacy-policy) explains.
 
 ## Cookies set by connected platforms
 
-If you use single sign-on to move between Dot.Analytics and another Dot Ecosystem platform, that platform may set its own cookies once you land on it — those are covered by that platform's own Cookie Policy, not this one.
+When you sign in, you pass through InfoDot, which sets its own cookies; those are covered by InfoDot's Cookie Policy, not this one.
 
 ## Managing cookies
 
-Because Dot.Analytics's cookies are strictly necessary, turning them off in your browser will likely break sign-in and core functionality. Most browsers let you view, delete, or block cookies through their settings if you'd still like to manage them yourself.
+Because the workspace's cookies are strictly necessary, blocking them in your browser stops sign-in from working. The public library works with every cookie blocked. Most browsers let you view, delete, or block cookies through their settings if you'd still like to manage them yourself.
 
 ## Changes to this policy
 

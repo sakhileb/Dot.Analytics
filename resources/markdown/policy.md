@@ -1,70 +1,94 @@
-_Last updated: 6 August 2026_
+_Last updated: 1 December 2026_
 
-This Privacy Policy explains how **BluePin Inc** ("BluePin", "we", "us", "our"), the company responsible for Dot.Analytics, collects, uses, stores, and shares personal information when you use Dot.Analytics and the wider Dot Ecosystem it connects to. It is written to align with South Africa's **Protection of Personal Information Act 4 of 2013 ("POPIA")**.
+This Privacy Policy explains how **BluPin Inc** ("BluPin", "we", "us", "our"), the company responsible for Dot.Analytics, collects, uses, stores and shares personal information when you use Dot.Analytics: the public library at analytics.infodot.co.za, and the signed-in workspace your company uses. It is written to comply with South Africa's **Protection of Personal Information Act 4 of 2013 ("POPIA")**.
 
 ## 1. Who we are
 
-BluePin Inc is the responsible party for the personal information Dot.Analytics processes. Our Information Officer can be reached at [privacy@infodot.co.za](mailto:privacy@infodot.co.za) for any question, request, or concern about your personal information.
+BluPin Inc is the responsible party for the personal information Dot.Analytics processes. Our Information Officer can be reached at [privacy@infodot.co.za](mailto:privacy@infodot.co.za) for any question, request or concern about your personal information.
 
 ## 2. What we collect
 
-- **Account information** — your name, email address, and password (stored as a salted hash, never in plain text), via your Dot Ecosystem account.
-- **Team information** — the team you belong to and its membership, since every Dot.Analytics record is scoped to a team.
-- **Connected data sources** — when your team connects another Dot Ecosystem platform as a data source, Dot.Analytics stores connection metadata (which platform, connection status, credentials needed to pull or receive data) and the snapshots that platform pushes or that we pull from it.
-- **Derived analytics** — reports, alerts, and recommendations our intelligence engines generate from your team's connected data.
-- **Technical information** — IP address, browser and device information, and session activity, collected automatically for security and to keep you signed in.
+**If you only read the public library**
+
+- **No account and no cookies.** The library's pages set no cookie of any kind and need no sign-in.
+- **Visit counts.** To know how many people use the library, we combine your IP address and browser description with a random code that changes every week, and keep only the one-way result (a "hash"). The IP address itself is never stored. The weekly code is deleted after eight days, together with that week's hashes, after which nobody, including us, can connect a hash to a visitor.
+- **Questions you type into search.** We keep the text of searches, without anything that identifies you, so we can see which questions the library cannot yet answer. Email addresses, South African ID numbers and phone numbers are masked before a question is stored. Questions are deleted after 90 days.
+- **Which links lead out.** We count, per day, how often a link from the library to another InfoDot platform is followed. Nothing about who followed it is kept.
+
+**If you sign in**
+
+- **Account information.** Your name and email address, which come from your InfoDot account. You sign in through InfoDot; Dot.Analytics does not hold a password for you.
+- **Company information.** The companies you belong to and your role in each, as InfoDot reports them, since every analytics record belongs to a company.
+- **Connected data.** When your company connects another Dot platform, Dot.Analytics stores the figures that platform sends (counts, totals and rates, never the names or contact details of that platform's own users) and the connection details.
+- **Derived analytics.** The reports, alerts, briefings and recommendations our intelligence engines produce from your company's figures.
+- **Your library.** What you choose to watch or save, the alerts written for you, and your email-digest setting.
+- **Security records.** Sign-in sessions (IP address and browser), and an activity log of security-relevant actions (signing in, membership and role changes, deleting a company or an account, exporting or erasing data). IP addresses and browser descriptions in the activity log are removed after 90 days.
 
 ## 3. Why we process your information
 
 We process personal information to:
 
-- create and maintain your account, and authenticate you when you sign in;
-- let you sign in once and move between connected Dot Ecosystem platforms without re-entering your credentials;
-- ingest the data snapshots your team's connected platforms push to Dot.Analytics, and run our intelligence engines over them to produce insights, alerts, recommendations, and reports;
-- keep Dot.Analytics secure and prevent abuse; and
-- respond when you contact us, and meet our legal obligations.
+- run the public library and understand how it is used, without identifying anyone;
+- sign you in through InfoDot and keep your session secure;
+- show your company's analytics only to its members, with the access their role allows;
+- produce insights, alerts, briefings and reports from your company's connected figures;
+- send the emails you choose to receive: briefings and critical alerts for your companies, and the library digest;
+- keep Dot.Analytics secure, investigate misuse, and meet our legal obligations.
 
-## 4. AI processing
+## 4. AI processing and transfer outside South Africa
 
-Some of Dot.Analytics's intelligence engines use a large language model (Anthropic Claude) to help generate insights and recommendations from your team's connected data; where no AI provider is configured, those features produce nothing. Data sent to our AI provider is used solely to generate the specific response requested and is governed by that provider's own data-processing terms — we do not enable model training on your data.
+Some intelligence features use a large language model provided by **Anthropic** (Claude). When they run, we send Anthropic your company's name, the aggregated figures the feature needs and, if you type a question into "Ask Intelligence", the text of your question. Anthropic processes this in the **United States of America**. We send no names or contact details of your colleagues, and we do not allow the data to be used to train models. Anthropic processes it under its commercial data-processing terms, which give a level of protection comparable to POPIA, as section 72 of POPIA requires. If you would rather your questions did not leave South Africa, do not use "Ask Intelligence"; the other features work without it.
 
-## 5. Ecosystem single sign-on
+## 5. Single sign-on
 
-When you use another Dot Ecosystem platform to sign in to Dot.Analytics (or vice versa), a short-lived, single-use authentication token confirms who you are without exposing your password to the connected platform.
+Dot.Analytics is part of the InfoDot ecosystem. You sign in with your InfoDot account, and InfoDot tells us which companies you belong to. We re-check with InfoDot at least every 12 hours, so someone removed from a company in InfoDot loses access here too.
 
 ## 6. Cookies
 
-Dot.Analytics uses a small number of strictly necessary cookies to keep you signed in and to protect your account and forms from cross-site attacks. See our [Cookie Policy](/cookies) for the full list and what each one does.
+The public library sets no cookies. The signed-in workspace uses two strictly necessary cookies to keep you signed in and to protect forms. See our [Cookie Policy](/cookies).
 
-## 7. How long we keep your information
+## 7. Who can see your information
 
-We keep your account and team data for as long as your account is active. Connected-platform snapshots and the reports/alerts/recommendations derived from them are retained for as long as your team keeps that data source connected, or until your team deletes them. If you delete your account, we remove your personal account information within a reasonable period.
+- Members of a company see that company's analytics, according to their role.
+- Our service providers process information on our behalf: our hosting provider, our email provider, and Anthropic (section 4).
+- We do not sell personal information and do not share it for advertising.
 
-## 8. How we protect your information
+## 8. How long we keep your information
 
-Passwords are hashed, never stored in plain text. Ecosystem sign-on tokens are short-lived and single-use. Every analytics record is scoped to your team — other teams cannot read your data. We apply reasonable technical and organisational security measures appropriate to the information we hold.
+| Information | Kept for |
+|---|---|
+| Weekly visit hashes and the weekly random code | 8 days |
+| Search questions | 90 days |
+| IP address and browser in the activity log | 90 days (the log entry itself is kept) |
+| Your account and library | Until you delete them |
+| Your company's figures and analytics | While the company uses Dot.Analytics; they belong to the company, not to any one member |
+| Backups | Overwritten on a rolling basis; deleted information leaves backups as they are replaced |
 
 ## 9. Your rights under POPIA
 
-As a data subject under POPIA, you have the right to:
+You have the right to:
 
-- ask us to confirm what personal information we hold about you, and to access it;
-- ask us to correct or delete personal information that is inaccurate, out of date, incomplete, misleading, or obtained unlawfully;
-- object, on reasonable grounds, to the processing of your personal information;
-- withdraw any consent you've given us, at any time, for a specific purpose;
-- ask us not to use your information for direct marketing; and
-- lodge a complaint with the Information Regulator (South Africa) at [inforegulator.org.za](https://inforegulator.org.za) if you believe we have processed your personal information unlawfully.
+- ask what personal information we hold about you and get a copy: signed-in users can download it at any time from **My library → Preferences → Download my data**;
+- ask us to correct or delete personal information that is inaccurate, out of date, incomplete, misleading or unlawfully obtained;
+- delete your library data (**Preferences → Delete my library data**) or your whole Dot.Analytics account (**Profile → Delete account**). Deleting your account removes your sign-in, personal workspace, library and notifications. A company you own is handed to one of its administrators, or kept until InfoDot names a new owner: a company's data is never deleted with one person's account;
+- object, on reasonable grounds, to processing, and withdraw consent you have given;
+- switch off any optional email (**Preferences**), or use the one-click link in every digest;
+- complain to the Information Regulator (South Africa) at [inforegulator.org.za](https://inforegulator.org.za).
 
-To exercise any of these rights, contact our Information Officer at [privacy@infodot.co.za](mailto:privacy@infodot.co.za).
+To exercise any of these rights, or if something here is unclear, contact our Information Officer at [privacy@infodot.co.za](mailto:privacy@infodot.co.za).
 
-## 10. Children
+## 10. How we protect your information
 
-Dot.Analytics is not directed at children, and we do not knowingly collect personal information from children without the consent of a parent or guardian as required by POPIA.
+Every analytics record belongs to one company and is readable only by its members. Data sent between platforms is signed and checked. Secrets are encrypted at rest. The security activity log is tamper-evident. We apply technical and organisational measures appropriate to the information we hold, and you can report a security problem through [/.well-known/security.txt](/.well-known/security.txt).
 
-## 11. Changes to this policy
+## 11. Children
 
-We may update this Privacy Policy from time to time. We'll change the "Last updated" date above when we do, and for material changes we'll take reasonable steps to let you know before they take effect.
+Dot.Analytics is a business tool and is not directed at children. We do not knowingly collect personal information about children.
 
-## 12. Contact us
+## 12. Changes to this policy
 
-Questions about this Privacy Policy can be sent to [privacy@infodot.co.za](mailto:privacy@infodot.co.za).
+When we change this policy we update the date at the top. For material changes we tell signed-in users before they take effect.
+
+## 13. Contact us
+
+Questions about this Privacy Policy: [privacy@infodot.co.za](mailto:privacy@infodot.co.za).

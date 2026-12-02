@@ -1,14 +1,14 @@
-_Last updated: 6 August 2026_
+_Last updated: 1 December 2026_
 
-These Terms & Conditions ("Terms") govern your use of Dot.Analytics and any connected Dot Ecosystem platform you sign in to through it. Dot.Analytics is operated by **BluePin Inc** ("BluePin", "we", "us", "our"). By creating an account or using Dot.Analytics, you agree to these Terms.
+These Terms & Conditions ("Terms") govern your use of Dot.Analytics and any connected Dot Ecosystem platform you sign in to through it. Dot.Analytics is operated by **BluPin Inc** ("BluPin", "we", "us", "our"). By creating an account or using Dot.Analytics, you agree to these Terms.
 
 ## 1. Your account
 
-You need an account to use Dot.Analytics. You're responsible for keeping your password confidential and for everything that happens under your account and your team's connected data sources.
+You can read the public library without an account. The workspace needs an account, which is your InfoDot account. You're responsible for keeping your InfoDot sign-in safe and for what happens under your account and your company's connected data sources.
 
 ## 2. Ecosystem single sign-on
 
-Your Dot Ecosystem account is also your identity on Dot.Analytics. Signing in through a connected platform issues a short-lived, single-use token that confirms who you are, without you re-entering your password.
+Your InfoDot account is your identity on Dot.Analytics: you sign in through InfoDot, and InfoDot tells us which companies you belong to and your role in each.
 
 ## 3. Connected data sources and generated insights
 
@@ -28,11 +28,11 @@ We aim to keep Dot.Analytics and its intelligence engines available and reliable
 
 ## 6. Disclaimers and limitation of liability
 
-Dot.Analytics is provided "as is." Insights, alerts, and recommendations are generated from the data your team's connected platforms provide and, where configured, an AI model — we don't guarantee they are accurate, complete, or suitable for every decision. To the fullest extent permitted by law, BluePin is not liable for indirect, incidental, or consequential loss arising from your use of Dot.Analytics.
+Dot.Analytics is provided "as is." Insights, alerts, and recommendations are generated from the data your team's connected platforms provide and, where configured, an AI model — we don't guarantee they are accurate, complete, or suitable for every decision. To the fullest extent permitted by law, BluPin is not liable for indirect, incidental, or consequential loss arising from your use of Dot.Analytics.
 
 ## 7. Termination
 
-You may close your account at any time. We may suspend or terminate your access if you breach these Terms, or if we reasonably believe your account poses a risk to Dot.Analytics, the Dot Ecosystem, or other users.
+You may close your Dot.Analytics account at any time from your profile. A company's data belongs to the company and is not deleted when one member closes their account. We may suspend or terminate your access if you breach these Terms, or if we reasonably believe your account poses a risk to Dot.Analytics, the Dot Ecosystem, or other users.
 
 ## 8. Changes to these Terms
 
