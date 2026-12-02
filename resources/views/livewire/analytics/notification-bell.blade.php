@@ -12,8 +12,7 @@
         @else
             <div class="dh-panel__list">
                 @foreach($this->recentNotifications as $notification)
-                    <a href="{{ $notification->data['url'] ?? route('dashboard') }}"
-                       wire:click="markAsRead('{{ $notification->id }}')"
+                    <a href="{{ route('notifications.open', $notification->id) }}"
                        wire:key="bell-{{ $notification->id }}"
                        class="dh-panel__item"
                        @if(! $notification->read_at) data-unread @endif>

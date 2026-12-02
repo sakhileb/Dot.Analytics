@@ -28,8 +28,13 @@ class CriticalAlertTriggered extends TeamNotification
             'type' => 'critical_alert',
             'title' => $this->alert->title,
             'description' => $this->excerpt($this->alert->description),
-            'url' => route('dashboard'),
+            'url' => route('notifications.team', ['team' => $this->alert->team_id]),
             'team_id' => $this->alert->team_id,
         ];
+    }
+
+    protected function mailPreference(): ?string
+    {
+        return 'mail_alerts';
     }
 }

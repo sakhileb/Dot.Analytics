@@ -30,8 +30,13 @@ class ExecutiveBriefingReady extends TeamNotification
             'type' => 'briefing_ready',
             'title' => ucfirst($this->briefing->period).' briefing ready',
             'description' => $this->excerpt($this->briefing->summary),
-            'url' => route('dashboard'),
+            'url' => route('notifications.team', ['team' => $this->briefing->team_id]),
             'team_id' => $this->briefing->team_id,
         ];
+    }
+
+    protected function mailPreference(): ?string
+    {
+        return 'mail_briefings';
     }
 }

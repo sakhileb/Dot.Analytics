@@ -11,6 +11,7 @@ use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
@@ -18,7 +19,22 @@ class PreferenceController extends Controller
 {
     public function show(Request $request): View
     {
-        return view('me.preferences', ['digest' => $request->user()->libraryPreference?->digest ?? 'off']);
+        return view('me.preferences', [
+            'digest' => $request->user()->libraryPreference?->digest ?? 'off',
+            'mailBriefings' => (bool) $request->user()->mail_briefings,
+            'mailAlerts' => (bool) $request->user()->mail_alerts,
+        ]);
+    }
+
+    /** Whether company briefings and critical alerts also arrive by email. The in-app copy always exists (EA-2, E-04). */
+    public function updateMail(Request $request): RedirectResponse
+    {
+        $request->user()->forceFill([
+            'mail_briefings' => $request->boolean('mail_briefings'),
+            'mail_alerts' => $request->boolean('mail_alerts'),
+        ])->save();
+
+        return redirect()->route('me.preferences')->with('status', 'Your email choices are saved. Everything still appears in the bell.');
     }
 
     public function update(Request $request): RedirectResponse
@@ -82,6 +98,14 @@ class PreferenceController extends Controller
         $user->libraryPreference()->delete();
 
         return redirect()->route('me.home')->with('status', 'Everything the library kept about you is deleted.');
+    }
+
+    /** The mail client's one-click unsubscribe (RFC 8058). Same effect as the link, answered without a page. */
+    public function stopOneClick(Request $request, User $user): Response
+    {
+        Preference::where('user_id', $user->id)->update(['digest' => 'off']);
+
+        return response()->noContent();
     }
 
     /** From the link in an email. Idempotent, and says what happened. */

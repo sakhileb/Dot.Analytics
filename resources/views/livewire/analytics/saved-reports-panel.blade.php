@@ -61,7 +61,12 @@
                             </span>
                         </div>
                         @if($report->cron_expression)
-                            <p style="font-size:0.7rem;color:var(--mist);margin:0.1rem 0 0;">Runs on schedule: <span class="font-mono" style="color:var(--paper);">{{ $report->cron_expression }}</span> ({{ $report->team?->timezone ?? 'UTC' }})</p>
+                            @if(config('dot_cron.essential_only'))
+                                {{-- Scheduled reports are paused with the host's other non-email jobs; saying "runs on schedule" would be untrue (EA-2, F-02). --}}
+                                <p style="font-size:0.7rem;color:var(--mist);margin:0.1rem 0 0;">Schedule <span class="font-mono" style="color:var(--paper);">{{ $report->cron_expression }}</span> is paused for now. Run it on demand meanwhile.</p>
+                            @else
+                                <p style="font-size:0.7rem;color:var(--mist);margin:0.1rem 0 0;">Runs on schedule: <span class="font-mono" style="color:var(--paper);">{{ $report->cron_expression }}</span> ({{ $report->team?->timezone ?? 'UTC' }})</p>
+                            @endif
                         @endif
                         @if($report->description)
                             <p style="font-size:0.72rem;color:var(--mist);opacity:0.8;" class="truncate">{{ $report->description }}</p>

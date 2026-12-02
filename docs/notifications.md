@@ -59,4 +59,17 @@ the page, never `REVERB_APP_SECRET`.
 
 ### Cron
 
-`schedule:run` is unchanged; nothing in the notification path needs its own schedule.
+The notification path depends on the schedule. Briefings come only from `analytics:briefings`; critical alerts come
+from `analytics:run-engines` and from metric anomalies found by `analytics:compute-metrics`; the library digest
+(`library:digest`) sends only what `library:scan` wrote from what `intelligence:collect` gathered. While the host
+runs essential-only cron (`config/dot_cron.php`, owner order 2026-11-27) all six stay on the essential list, and
+`Tests\Feature\EssentialCronTest` fails if one drops off. Queued mail and notifications are delivered by the
+`queue:work` cron line, which the essential-only filter never touches.
+
+### Preferences and links
+
+- Each person chooses on `/me/preferences` whether briefings and critical alerts also come by email
+  (`users.mail_briefings`, `users.mail_alerts`, both on by default). The in-app copy is always written.
+- Notification links go through `/companies/{team}/open` (email) or `/notifications/{id}` (bell), which switch to the
+  company the notification is about after a membership check, and mark it read on the server.
+- The digest's `List-Unsubscribe-Post` one-click is a signed, CSRF-exempt POST to the same address as the link.

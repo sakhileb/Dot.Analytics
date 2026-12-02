@@ -10,11 +10,13 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Laravel\Jetstream\Contracts\InvitesTeamMembers;
 use Laravel\Jetstream\Events\InvitingTeamMember;
 use Laravel\Jetstream\Jetstream;
 use Laravel\Jetstream\Mail\TeamInvitation;
 use Laravel\Jetstream\Rules\Role;
+use Throwable;
 
 class InviteTeamMember implements InvitesTeamMembers
 {
@@ -34,7 +36,18 @@ class InviteTeamMember implements InvitesTeamMembers
             'role' => $role,
         ]);
 
-        Mail::to($email)->send(new TeamInvitation($invitation));
+        // A failed send must not leave a half-made invitation behind: it would block inviting the same person again
+        // ("already invited") although nobody received anything (EA-2, E-07).
+        try {
+            Mail::to($email)->send(new TeamInvitation($invitation));
+        } catch (Throwable $e) {
+            $invitation->delete();
+            report($e);
+
+            throw ValidationException::withMessages([
+                'email' => __('The invitation email could not be sent. Nothing was saved; please try again shortly.'),
+            ])->errorBag('addTeamMember');
+        }
     }
 
     /**

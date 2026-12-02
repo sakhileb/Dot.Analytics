@@ -109,7 +109,7 @@ class CriticalAlertTriggeredTest extends TestCase
 
         $this->assertSame('critical_alert', $data['type']);
         $this->assertSame('Test Alert', $data['title']);
-        $this->assertSame(route('dashboard'), $data['url']);
+        $this->assertSame(route('notifications.team', ['team' => $data['team_id']]), $data['url']); // opens the company it is about (EA-2, E-06)
         $this->assertSame($alert->team_id, $data['team_id']);
     }
 

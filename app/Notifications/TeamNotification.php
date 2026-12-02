@@ -59,10 +59,24 @@ abstract class TeamNotification extends Notification implements ShouldQueue
         return (new BroadcastMessage($this->payload()))->onConnection('sync');
     }
 
-    /** A notification is only mailable when there is somewhere to send it and something to send it with. */
+    /**
+     * The person's own switch for this kind of email (a users column), or null when the kind has none. The in-app copy
+     * is always written whatever the switch says (EA-2, E-04).
+     */
+    protected function mailPreference(): ?string
+    {
+        return null;
+    }
+
+    /** A notification is only mailable when there is somewhere to send it, something to send it with, and the person wants it. */
     protected function canMail(object $notifiable): bool
     {
         $mailer = config('mail.default');
+        $preference = $this->mailPreference();
+
+        if ($preference !== null && ($notifiable->{$preference} ?? true) === false) {
+            return false;
+        }
 
         return filled($notifiable->email ?? null)
             && filled($mailer)

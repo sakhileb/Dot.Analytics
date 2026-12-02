@@ -46,4 +46,30 @@ class EssentialCronTest extends TestCase
         config(['dot_cron.essential_only' => true]);
         $this->artisan('dot:cron-status')->expectsOutputToContain('ON (non-email jobs paused)')->assertSuccessful();
     }
+
+    /**
+     * Every scheduled job that sends email or notifications, or feeds one that does, must stay on the essential list:
+     * the 27 Nov order keeps "scheduled work that sends email and notifications" running (EA-2, E-01/E-02).
+     */
+    public function test_every_job_that_notifies_or_feeds_a_notifier_is_essential(): void
+    {
+        $mustRun = ['library:digest', 'library:scan', 'intelligence:collect', 'analytics:briefings', 'analytics:run-engines', 'analytics:compute-metrics'];
+
+        $schedule = app(Schedule::class);
+        foreach ($mustRun as $command) {
+            $events = collect($schedule->events())->filter(fn ($event) => str_contains((string) $event->command, $command));
+            $this->assertNotEmpty($events, "{$command} is not scheduled.");
+            $events->each(fn ($event) => $this->assertTrue(EssentialCron::isEssential($event), "{$command} sends or feeds notifications but would be paused."));
+        }
+    }
+
+    public function test_retention_and_silent_jobs_stay_paused_until_the_owner_decides(): void
+    {
+        $schedule = app(Schedule::class);
+        foreach (['intelligence:prune', 'analytics:recompute-dna', 'analytics:run-scheduled-reports'] as $command) {
+            collect($schedule->events())
+                ->filter(fn ($event) => str_contains((string) $event->command, $command))
+                ->each(fn ($event) => $this->assertFalse(EssentialCron::isEssential($event), "{$command} was not approved to run under essential-only."));
+        }
+    }
 }

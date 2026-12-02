@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\EcosystemAuthController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\WorkspaceController;
 use App\Http\Middleware\EnsureCompanyEntitled;
 use App\Http\Middleware\ReverifyWithInfoDot;
@@ -47,6 +48,10 @@ Route::middleware([
     foreach (WorkspaceController::SECTIONS as $section) {
         Route::get('/workspace/'.$section, fn () => app(WorkspaceController::class)->page($section))->name('workspace.'.$section);
     }
+
+    // A notification's link, from the bell or an email (EA-2, E-06 / E-08).
+    Route::get('/notifications/{notification}', [NotificationController::class, 'open'])->whereUuid('notification')->name('notifications.open');
+    Route::get('/companies/{team}/open', [NotificationController::class, 'team'])->whereNumber('team')->name('notifications.team');
 
     Route::get('/search', function () {
         // Same reachable-null case as /dashboard above.
