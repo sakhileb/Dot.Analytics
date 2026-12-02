@@ -1,7 +1,7 @@
-<x-guest-layout>
+<x-guest-layout title="Reset your password">
     <x-authentication-card>
         <div class="mb-8">
-            <h2 class="font-display font-semibold text-2xl text-[var(--paper)]">Reset your password</h2>
+            <h1 class="font-display font-semibold text-2xl text-[var(--paper)]">Reset your password</h1>
             <p class="text-sm text-[var(--mist)] mt-1">Enter your email and we'll send you a reset link.</p>
         </div>
 

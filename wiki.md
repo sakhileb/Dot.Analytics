@@ -17,7 +17,7 @@ Purpose: this is Dot.Analytics's own knowledge home — owned and maintained by 
 
 ## 1. What Dot.Analytics Is
 
-Dot.Analytics is a Laravel 12 / PHP 8.4 application — a multi-tenant intelligence platform that ingests snapshots pushed from other Dot platforms, runs a set of "intelligence engines" over that data, and surfaces cross-platform insights, alerts, recommendations, and executive briefings through both a Livewire dashboard and a versioned JSON API.
+Dot.Analytics is a Laravel 13 / PHP 8.3+ application (CI on 8.4) — a multi-tenant intelligence platform that ingests snapshots pushed from other Dot platforms, runs a set of "intelligence engines" over that data, and surfaces cross-platform insights, alerts, recommendations, and executive briefings through both a Livewire dashboard and a versioned JSON API.
 
 **Status:** this is a built application, not a blueprint. The repo has migrations, models, services, jobs, Livewire panels, API controllers, and console commands wired end-to-end, and the core domain — a platform publishes a snapshot, metrics are computed, engines run, insights/alerts/recommendations/reports are produced — is implemented, not aspirational. Maturity is early: the current code (the metrics pipeline, the roster, the viewer role, SSO redemption and the server-to-server ingest) lives in a stack of pull requests on top of `feature/ecosystem-sso` that was still open when this was written, so this page describes that code, not a deployment; there is no deployment evidence in-repo (CI runs the suite on SQLite). **No real platform publishes to it yet** (§9).
 
@@ -27,10 +27,10 @@ Positioning per the README: it presents itself as "the central nervous system" o
 
 | Layer | Technology (verified in `composer.json` / README) |
 |---|---|
-| Backend framework | Laravel 12, PHP 8.4 |
+| Backend framework | Laravel 13, PHP 8.3+ (CI on 8.4) |
 | Frontend | Livewire 3 + Alpine.js + Tailwind CSS |
 | Auth | Jetstream 5 + Sanctum, plus a custom `EcosystemAuthController` for ecosystem SSO (`/auth/ecosystem`, hands off from InfoDot) |
-| Database | PostgreSQL 16 in production configuration; the automated suite and CI run on SQLite (§9) |
+| Database | SQLite (WAL) in production, as in the automated suite and CI; PostgreSQL is not used (§9) |
 | AI | Anthropic Claude Sonnet via `App\Services\AiModelRouter`. With no provider configured the AI features say so and produce nothing (no canned or rule-based stand-in text). Anomaly detection is statistical, not AI (`MetricAnomalyDetector`). |
 | Queue / scheduling | Laravel queues + `Schedule::command(...)` jobs in `routes/console.php`: hourly metric computation, every-minute scheduled reports, 6-hourly engines, briefings, nightly Business DNA. Needs `schedule:run` every minute and a queue worker (see §9) |
 | Multi-tenancy | Team-scoped (Jetstream `Team` model); every domain table carries `team_id` |

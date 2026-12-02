@@ -163,4 +163,19 @@ class User extends Authenticatable
     {
         return $this->hasMany(Team::class);
     }
+
+    /**
+     * EA-8 (U-02): Jetstream's default avatar is a request to ui-avatars.com with the person's initials in the address, which tells a
+     * third party who is signed in, and the page's content security policy blocks the image anyway (a broken picture). The initials are
+     * drawn here instead, as an inline image that never leaves the site.
+     */
+    protected function defaultProfilePhotoUrl(): string
+    {
+        $initials = mb_strtoupper(collect(preg_split('/\s+/', trim((string) $this->name)) ?: [])->filter()->take(2)->map(fn ($part) => mb_substr($part, 0, 1))->implode(''));
+        $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#e6eaf0"/>'
+            .'<text x="48" y="60" font-family="Roboto, Arial, sans-serif" font-size="38" font-weight="600" text-anchor="middle" fill="#2a3340">'
+            .htmlspecialchars($initials, ENT_XML1 | ENT_QUOTES).'</text></svg>';
+
+        return 'data:image/svg+xml;base64,'.base64_encode($svg);
+    }
 }

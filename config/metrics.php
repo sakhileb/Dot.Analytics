@@ -49,6 +49,8 @@ return [
         'mad_threshold' => (float) env('ANALYTICS_ANOMALY_MAD', 3.5),
         // At least this many prior daily points are required before anything is flagged.
         'min_prior_points' => 7,
+        // EA-8 (F-01): with at least this many earlier points on the same weekday, the latest is compared with those only.
+        'min_same_weekday_points' => 4,
         // Only prior points inside this many days before the latest point count.
         'window_days' => 30,
         // A scale below 1% of the median is treated as 1% of the median, so a

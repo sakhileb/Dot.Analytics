@@ -85,7 +85,10 @@ class HealthController extends BaseApiController
 
             return ['healthy' => true, 'latency_ms' => $latency, 'driver' => config('database.default')];
         } catch (\Throwable $e) {
-            return ['healthy' => false, 'error' => $e->getMessage()];
+            report($e);
+
+            // EA-8 (O-08): the cause goes to the log; the reply says only which check failed (it can name hosts, paths and queries).
+            return ['healthy' => false, 'error' => 'check failed; see the application log'];
         }
     }
 
@@ -101,7 +104,10 @@ class HealthController extends BaseApiController
 
             return ['healthy' => $ok, 'latency_ms' => $latency, 'driver' => config('cache.default')];
         } catch (\Throwable $e) {
-            return ['healthy' => false, 'error' => $e->getMessage()];
+            report($e);
+
+            // EA-8 (O-08): the cause goes to the log; the reply says only which check failed (it can name hosts, paths and queries).
+            return ['healthy' => false, 'error' => 'check failed; see the application log'];
         }
     }
 
@@ -117,7 +123,10 @@ class HealthController extends BaseApiController
                 'queue_size' => $size,
             ];
         } catch (\Throwable $e) {
-            return ['healthy' => false, 'error' => $e->getMessage()];
+            report($e);
+
+            // EA-8 (O-08): the cause goes to the log; the reply says only which check failed (it can name hosts, paths and queries).
+            return ['healthy' => false, 'error' => 'check failed; see the application log'];
         }
     }
 
@@ -149,7 +158,10 @@ class HealthController extends BaseApiController
                 'ai_calls_today' => $aiCallsToday,
             ];
         } catch (\Throwable $e) {
-            return ['healthy' => false, 'error' => $e->getMessage()];
+            report($e);
+
+            // EA-8 (O-08): the cause goes to the log; the reply says only which check failed (it can name hosts, paths and queries).
+            return ['healthy' => false, 'error' => 'check failed; see the application log'];
         }
     }
 }

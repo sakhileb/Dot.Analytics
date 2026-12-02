@@ -21,6 +21,8 @@
         </include>
     </source>
     <php>
+        <!-- EA-8 (C-01): the suite needs more than PHP's default 128 MB; without this `php artisan test` ran out of memory part-way. -->
+        <ini name="memory_limit" value="1G"/>
         <env name="DOT_CRON_ESSENTIAL_ONLY" value="false"/>
         <env name="APP_ENV" value="testing"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>

@@ -47,8 +47,10 @@
     <p style="font-size:0.8rem;color:var(--mist);margin:0;">Asking questions uses AI and is limited to owners, admins and editors. You can still read everything below.</p>
     @endcan
 
+    {{-- EA-8 (A-02): the answer and its error are announced when they appear (a persistent region, so a screen reader hears them). --}}
+    <div role="status" aria-live="polite">
     @error('intelligenceQuery')
-        <p style="color:var(--danger);font-size:0.8rem;margin-top:0.5rem;">{{ $message }}</p>
+        <p style="color:var(--danger);font-size:0.8rem;margin-top:0.5rem;" role="alert">{{ $message }}</p>
     @enderror
 
     @if($queryAnswer)
@@ -60,4 +62,5 @@
             <p style="font-size:0.85rem;color:var(--paper);line-height:1.6;">{{ $queryAnswer }}</p>
         </div>
     @endif
+    </div>
 </div>

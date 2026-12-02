@@ -25,7 +25,7 @@ class AddTeamMember implements AddsTeamMembers
 
         $this->validate($team, $email, $role);
 
-        $newTeamMember = Jetstream::findUserByEmailOrFail($email);
+        $newTeamMember = $this->userByEmail($email) ?? Jetstream::findUserByEmailOrFail($email);
 
         AddingTeamMember::dispatch($team, $newTeamMember);
 
@@ -59,7 +59,7 @@ class AddTeamMember implements AddsTeamMembers
     protected function rules(): array
     {
         return array_filter([
-            'email' => ['required', 'email', 'exists:users'],
+            'email' => ['required', 'email', fn ($attribute, $value, $fail) => $this->userByEmail((string) $value) ? null : $fail(__('We were unable to find a registered user with this email address.'))],
             'role' => Jetstream::hasRoles()
                             ? ['required', 'string', new Role]
                             : null,
@@ -78,5 +78,14 @@ class AddTeamMember implements AddsTeamMembers
                 __('This user already belongs to the team.')
             );
         };
+    }
+
+    /**
+     * EA-8 (E-04): an address is the same address in any letter case. SQLite compares text exactly, so "Bob@Example.com" was never
+     * found as "bob@example.com" and an invitation could be sent that could never be accepted.
+     */
+    private function userByEmail(string $email): ?User
+    {
+        return User::whereRaw('lower(email) = ?', [mb_strtolower(trim($email))])->first();
     }
 }

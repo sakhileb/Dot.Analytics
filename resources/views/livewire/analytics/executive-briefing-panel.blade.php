@@ -6,10 +6,11 @@
             <p style="font-size:0.75rem;color:var(--mist);margin:0.3rem 0 0;">Across every connected platform</p>
         </div>
         <div class="flex items-center gap-3">
-            <div class="flex rounded-lg overflow-hidden" style="border:1px solid var(--line);">
+            <div class="flex rounded-lg overflow-hidden" style="border:1px solid var(--line);" role="group" aria-label="Briefing period">
                 @foreach(['daily' => 'Daily', 'weekly' => 'Weekly', 'monthly' => 'Monthly'] as $key => $label)
                     <button
                         wire:click="$set('period', '{{ $key }}')"
+                        aria-pressed="{{ $period === $key ? 'true' : 'false' }}"
                         class="press"
                         style="padding:0.4rem 0.8rem;font-size:0.72rem;font-weight:600;transition:all 0.15s;background:{{ $period === $key ? 'var(--gold)' : 'transparent' }};color:{{ $period === $key ? 'var(--ink)' : 'var(--mist)' }};"
                     >{{ $label }}</button>
@@ -34,6 +35,8 @@
         <p class="mb-3" role="alert" style="font-size:0.75rem;color:var(--gold-soft);" data-testid="generate-error">{{ $message }}</p>
     @enderror
 
+    {{-- EA-8 (A-02): the briefing's state is announced when it changes (queued, ready, unavailable). --}}
+    <div role="status" aria-live="polite">
     @if(! $this->briefing)
         <div class="text-center py-10 rounded-xl" style="border:1px dashed var(--line);">
             @if(! $this->hasData)
@@ -127,4 +130,5 @@
             @endif
         </div>
     @endif
+    </div>
 </div>

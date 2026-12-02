@@ -77,6 +77,14 @@ class MetricAnomalyDetector
                 continue;
             }
 
+            // EA-8 (F-01): a weekly rhythm is not an anomaly. When there are enough earlier points on the same weekday as the latest
+            // one, the latest is compared with those (a Saturday with Saturdays), so a quiet weekend no longer raises an alert and a
+            // mail every weekend. With fewer, the whole window is used, as before.
+            $sameWeekday = $prior->filter(fn (ComputedMetric $m) => $m->period_date->dayOfWeek === $latest->period_date->dayOfWeek)->values();
+            if ($sameWeekday->count() >= (int) ($config['min_same_weekday_points'] ?? 4)) {
+                $prior = $sameWeekday;
+            }
+
             $type = $this->catalogue->metric($parsed['platform'], $parsed['metric'])['type'];
             $verdict = $this->evaluate($prior->map(fn (ComputedMetric $m) => (float) $m->value)->all(), (float) $latest->value, $type);
 
@@ -160,6 +168,29 @@ class MetricAnomalyDetector
             'date' => $m->period_date->toDateString(),
             'value' => (float) $m->value,
         ])->values()->all();
+
+        // EA-8 (F-02): a level that has shifted and stayed shifted is one anomaly, not one a day. While an earlier alert on this metric,
+        // in the same direction, is still open or acknowledged within the last week, a later point no further out than that alert's
+        // value (25% beyond it) is part of the same shift. A point that goes materially further still raises its own alert.
+        $recent = AnalyticsAlert::withoutGlobalScopes()
+            ->where('team_id', $team->id)
+            ->where('metric_definition_id', $definition->id)
+            ->whereIn('status', ['open', 'acknowledged'])
+            ->where('triggered_at', '>=', $now->copy()->subDays(7))
+            ->get()
+            ->first(function (AnalyticsAlert $earlier) use ($verdict, $latest, $currency) {
+                $was = (float) ($earlier->context['value'] ?? 0);
+                $now = (float) $latest->value;
+
+                return ($earlier->context['source'] ?? null) === 'metric_anomaly'
+                    && ($earlier->context['direction'] ?? null) === $verdict['direction']
+                    && ($earlier->context['currency'] ?? null) === $currency
+                    && ($verdict['direction'] === 'spike' ? $now <= $was * 1.25 : $now >= $was * 0.75);
+            });
+
+        if ($recent !== null) {
+            return false;
+        }
 
         try {
             $alert = AnalyticsAlert::withoutGlobalScopes()->firstOrCreate(
