@@ -16,7 +16,7 @@ use Illuminate\Console\Command;
  */
 class GenerateOpenApiCommand extends Command
 {
-    protected $signature = 'analytics:openapi {--print : Print to stdout instead of writing to file}';
+    protected $signature = 'analytics:openapi {--print : Print to stdout instead of writing to file} {--path= : Write the spec to this file instead of public/api-docs/openapi.json} {--server= : The server address the spec names (default: the app URL)}';
 
     protected $description = 'Generate the OpenAPI 3.0 specification for the Dot.Analytics API';
 
@@ -31,8 +31,9 @@ class GenerateOpenApiCommand extends Command
             return self::SUCCESS;
         }
 
-        $outputDir = public_path('api-docs');
-        $outputFile = $outputDir.'/openapi.json';
+        // EA-6 (Q-09): a test or a build can write the spec anywhere, so running the suite no longer rewrites the committed file.
+        $outputFile = (string) ($this->option('path') ?: public_path('api-docs/openapi.json'));
+        $outputDir = dirname($outputFile);
 
         if (! is_dir($outputDir)) {
             mkdir($outputDir, 0755, true);
@@ -57,7 +58,7 @@ class GenerateOpenApiCommand extends Command
                 'license' => ['name' => 'MIT'],
             ],
             'servers' => [
-                ['url' => url('/api'), 'description' => 'Current server'],
+                ['url' => rtrim((string) ($this->option('server') ?: url('/')), '/').'/api', 'description' => 'Current server'],
                 ['url' => 'https://analytics.infodot.app/api', 'description' => 'Production'],
             ],
             'security' => [

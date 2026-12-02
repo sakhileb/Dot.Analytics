@@ -26,11 +26,17 @@ class AnalyticsSnapshot extends Model
         return $this->taken_at !== null && $this->period !== null;
     }
 
+    /**
+     * @return BelongsTo<Team, $this>
+     */
     public function team(): BelongsTo
     {
         return $this->belongsTo(Team::class);
     }
 
+    /**
+     * @return BelongsTo<DataSource, $this>
+     */
     public function dataSource(): BelongsTo
     {
         return $this->belongsTo(DataSource::class);

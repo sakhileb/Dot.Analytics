@@ -31,6 +31,9 @@ class ReportRun extends Model
         });
     }
 
+    /**
+     * @return BelongsTo<AnalyticsReport, $this>
+     */
     public function report(): BelongsTo
     {
         return $this->belongsTo(AnalyticsReport::class, 'analytics_report_id');

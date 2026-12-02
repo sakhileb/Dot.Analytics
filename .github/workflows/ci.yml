@@ -7,6 +7,10 @@ on:
     branches: [main, develop, "feature/**", "feat/**"]
   pull_request:
 
+# EA-6 (Q-06): the workflow can read the repository and nothing else.
+permissions:
+  contents: read
+
 jobs:
   test:
     name: Test Suite (PHP ${{ matrix.php }})
@@ -17,26 +21,15 @@ jobs:
       matrix:
         php: ["8.4"]
 
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_DB: dot_analytics_test
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: secret
-        ports: ["5432:5432"]
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 5
+    # EA-6 (Q-06): no database service. phpunit.xml runs the suite on in-memory SQLite, which is also production's database; the
+    # migrate and seed steps below prove the migrations run on a SQLite file.
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
           php-version: ${{ matrix.php }}
           extensions: pdo, pdo_pgsql, pgsql, zip, pcntl, redis
@@ -65,7 +58,7 @@ jobs:
         run: php artisan db:seed --force
 
       - name: Install Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
           cache: npm
@@ -87,7 +80,7 @@ jobs:
           SESSION_DRIVER: array
 
       - name: Upload coverage report
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@b9fd7d16f6d7d1b5d2bec1a2887e65ceed900238 # v4
         if: success()
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
@@ -98,10 +91,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
           php-version: "8.4"
           tools: phpstan
@@ -109,8 +102,14 @@ jobs:
       - name: Install dependencies
         run: composer install --no-interaction --prefer-dist
 
-      - name: Run PHPStan
-        run: vendor/bin/phpstan analyse app --level=5 --no-progress || true
+      - name: Composer validate
+        run: composer validate --strict --no-check-publish
+
+      - name: Pint (style)
+        run: vendor/bin/pint --test
+
+      - name: PHPStan (level 5; the baseline may only fall)
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
 
   security:
     name: Security Audit
@@ -118,10 +117,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
           php-version: "8.4"
 
@@ -142,10 +141,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
           php-version: "8.4"
           tools: composer:v2
@@ -153,7 +152,7 @@ jobs:
           extensions: sqlite3, pdo_sqlite, mbstring, intl, bcmath, curl, zip, gd
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
 
@@ -203,13 +202,13 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
 
       - name: Build Docker image
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@ca052bb54ab0790a636c9b5f226502c73d547a25 # v5
         with:
           context: .
           target: production

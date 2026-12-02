@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Database\Factories\TeamFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Laravel\Jetstream\Events\TeamCreated;
@@ -28,7 +29,7 @@ class Team extends JetstreamTeam
     /**
      * The attributes that are mass assignable.
      *
-     * @var array<int, string>
+     * @var list<string>
      */
     protected $fillable = [
         'name',
@@ -51,49 +52,85 @@ class Team extends JetstreamTeam
     ];
 
     /**
-     * Get the attributes that should be cast.
+     * The attributes that should be cast.
      *
-     * @return array<string, string>
+     * @var array<string, string>
      */
-    protected function casts(): array
-    {
-        return [
-            'personal_team' => 'boolean',
-        ];
-    }
+    protected $casts = [
+        'personal_team' => 'boolean',
+    ];
 
+    /**
+     * @return HasMany<DataSource, $this>
+     */
     public function dataSources(): HasMany
     {
         return $this->hasMany(DataSource::class);
     }
 
+    /**
+     * @return HasMany<AnalyticsAlert, $this>
+     */
     public function alerts(): HasMany
     {
         return $this->hasMany(AnalyticsAlert::class);
     }
 
+    /**
+     * @return HasMany<Recommendation, $this>
+     */
     public function recommendations(): HasMany
     {
         return $this->hasMany(Recommendation::class);
     }
 
+    /**
+     * @return HasMany<AnalyticsDashboard, $this>
+     */
     public function dashboards(): HasMany
     {
         return $this->hasMany(AnalyticsDashboard::class);
     }
 
+    /**
+     * @return HasOne<BusinessDnaProfile, $this>
+     */
     public function businessDna(): HasOne
     {
         return $this->hasOne(BusinessDnaProfile::class);
     }
 
+    /**
+     * @return HasMany<CrossPlatformInsight, $this>
+     */
     public function crossPlatformInsights(): HasMany
     {
         return $this->hasMany(CrossPlatformInsight::class);
     }
 
+    /**
+     * @return HasMany<IntelligenceEngineRun, $this>
+     */
     public function intelligenceEngineRuns(): HasMany
     {
         return $this->hasMany(IntelligenceEngineRun::class);
+    }
+
+    /**
+     * Typed copies of the Jetstream relations (same keys and models), so static analysis knows what they return.
+     *
+     * @return BelongsTo<User, $this>
+     */
+    public function owner(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    /**
+     * @return HasMany<TeamInvitation, $this>
+     */
+    public function teamInvitations(): HasMany
+    {
+        return $this->hasMany(TeamInvitation::class);
     }
 }
