@@ -78,6 +78,10 @@ Schedule::command('library:digest weekly')->weeklyOn(1, '05:00')->withoutOverlap
 // Retention: weekly visitor hashes after eight days, questions after ninety, run records and closed issues after ninety.
 Schedule::command('intelligence:prune')->dailyAt('01:30')->withoutOverlapping(30)->name('intelligence-prune');
 
+// EA-4 (D-11, D-08): the other tables that only grew, each with its own retention (config/retention.php), in small batches. Not in
+// the essential list (config/dot_cron.php): under the essential-only order it waits for the owner's decision, like intelligence:prune.
+Schedule::command('analytics:prune')->dailyAt('01:45')->withoutOverlapping(30)->name('analytics-prune');
+
 // Liveness (audit O-02): every minute the scheduler records that it ran and queues a QueueHeartbeat, which records that
 // the worker ran. GET /up/scheduler answers 503 once either is stale. The name contains "heartbeat", so it keeps
 // running while config('dot_cron.essential_only') pauses everything else.
