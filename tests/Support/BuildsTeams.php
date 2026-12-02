@@ -72,8 +72,12 @@ trait BuildsTeams
      * @param  array<string, mixed>  $metrics
      * @return array<string, mixed>
      */
-    protected function snapshotBody(string $companyUuid, string $platform, array $metrics, string $takenAt = '2026-10-17T06:00:00Z', string $period = 'day'): array
+    protected function snapshotBody(string $companyUuid, string $platform, array $metrics, ?string $takenAt = null, string $period = 'day'): array
     {
+        // EA-6 (Q-04): relative to now. The contract refuses a snapshot older than 400 days, so a fixed date would turn every test
+        // that posts one red on a given day (from about 2027-11-21), and block every deploy.
+        $takenAt ??= now()->utc()->subDay()->startOfDay()->addHours(6)->format('Y-m-d\TH:i:s\Z');
+
         return [
             'company_uuid' => $companyUuid,
             'platform' => $platform,

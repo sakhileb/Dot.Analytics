@@ -33,11 +33,17 @@ class AnalyticsAlert extends Model
         ];
     }
 
+    /**
+     * @return BelongsTo<Team, $this>
+     */
     public function team(): BelongsTo
     {
         return $this->belongsTo(Team::class);
     }
 
+    /**
+     * @return BelongsTo<MetricDefinition, $this>
+     */
     public function metricDefinition(): BelongsTo
     {
         return $this->belongsTo(MetricDefinition::class);

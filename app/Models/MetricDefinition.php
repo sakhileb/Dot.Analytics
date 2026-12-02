@@ -14,11 +14,17 @@ class MetricDefinition extends Model
         'key', 'label', 'source_platform', 'engine', 'aggregation', 'unit', 'description',
     ];
 
+    /**
+     * @return HasMany<ComputedMetric, $this>
+     */
     public function computedMetrics(): HasMany
     {
         return $this->hasMany(ComputedMetric::class);
     }
 
+    /**
+     * @return HasMany<AnalyticsAlert, $this>
+     */
     public function alerts(): HasMany
     {
         return $this->hasMany(AnalyticsAlert::class);

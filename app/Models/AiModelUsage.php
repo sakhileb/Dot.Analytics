@@ -39,6 +39,9 @@ class AiModelUsage extends Model
         'fallback_used' => 'boolean',
     ];
 
+    /**
+     * @return BelongsTo<Team, $this>
+     */
     public function team(): BelongsTo
     {
         return $this->belongsTo(Team::class);

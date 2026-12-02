@@ -22,6 +22,9 @@ class DashboardWidget extends Model
         'height' => 'integer',
     ];
 
+    /**
+     * @return BelongsTo<AnalyticsDashboard, $this>
+     */
     public function dashboard(): BelongsTo
     {
         return $this->belongsTo(AnalyticsDashboard::class, 'analytics_dashboard_id');

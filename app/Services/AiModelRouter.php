@@ -3,6 +3,8 @@
 namespace App\Services;
 
 use App\Models\AiModelUsage;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -147,43 +149,38 @@ class AiModelRouter
 
     // ─── Provider implementations ──────────────────────────────────────────────
 
-    /** @return array{0: string, 1: int, 2: int} */
+    /**
+     * EA-6 (Q-10): through the Http client, so a test can fake it and a refusal that is only a busy moment (429 rate limit,
+     * 529 overloaded, 5xx, a dropped connection) is asked again after a short wait instead of dropping to the next model.
+     * A refusal that will not change (a bad key, a bad request) is not repeated.
+     *
+     * @return array{0: string|null, 1: int, 2: int}
+     */
     private function callAnthropic(string $key, string $model, string $prompt, int $maxTokens): array
     {
-        $ch = curl_init('https://api.anthropic.com/v1/messages');
-        curl_setopt_array($ch, [
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_POST => true,
-            CURLOPT_CONNECTTIMEOUT => 5,
-            CURLOPT_TIMEOUT => (int) config('services.ai.timeout', 45),
-            CURLOPT_HTTPHEADER => [
-                'Content-Type: application/json',
-                'x-api-key: '.$key,
-                'anthropic-version: 2023-06-01',
-            ],
-            CURLOPT_POSTFIELDS => json_encode([
+        $busy = [429, 500, 502, 503, 504, 529];
+
+        $response = Http::withHeaders(['x-api-key' => $key, 'anthropic-version' => '2023-06-01'])
+            ->acceptJson()
+            ->connectTimeout(5)
+            ->timeout((int) config('services.ai.timeout', 45))
+            ->retry([500, 2000], 0, fn ($e) => $e instanceof ConnectionException || in_array($e->response?->status(), $busy, true), throw: false)
+            ->post('https://api.anthropic.com/v1/messages', [
                 'model' => $model,
                 'max_tokens' => $maxTokens,
                 'messages' => [['role' => 'user', 'content' => $prompt]],
-            ]),
-        ]);
+            ]);
 
-        $body = curl_exec($ch);
-        $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
-
-        if ($code !== 200 || ! $body) {
-            Log::warning('AI provider refused a call.', ['provider' => 'anthropic', 'model' => $model, 'status' => $code]);
+        if (! $response->successful()) {
+            Log::warning('AI provider refused a call.', ['provider' => 'anthropic', 'model' => $model, 'status' => $response->status()]);
 
             return [null, 0, 0];
         }
 
-        $data = json_decode($body, true);
-
         return [
-            $data['content'][0]['text'] ?? null,
-            $data['usage']['input_tokens'] ?? 0,
-            $data['usage']['output_tokens'] ?? 0,
+            $response->json('content.0.text'),
+            (int) $response->json('usage.input_tokens', 0),
+            (int) $response->json('usage.output_tokens', 0),
         ];
     }
 

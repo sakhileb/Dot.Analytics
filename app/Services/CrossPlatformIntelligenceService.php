@@ -164,7 +164,7 @@ class CrossPlatformIntelligenceService
             return $this->finish(
                 $run,
                 'skipped',
-                'No AI provider is configured (set ANTHROPIC_API_KEY, OPENAI_API_KEY, GOOGLE_AI_KEY or DEEPSEEK_API_KEY). Nothing was generated.',
+                'No AI provider is configured (set ANTHROPIC_API_KEY: Anthropic is the only provider this platform uses). Nothing was generated.',
                 $provenance,
             );
         }

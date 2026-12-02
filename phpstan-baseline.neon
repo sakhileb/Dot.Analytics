@@ -1,0 +1,457 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\SourceRun\:\:\$created\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Console/Commands/CollectIntelligence.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\SourceRun\:\:\$rejected\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Console/Commands/CollectIntelligence.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\SourceRun\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Console/Commands/CollectIntelligence.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\SourceRun\:\:\$unchanged\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Console/Commands/CollectIntelligence.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\SourceRun\:\:\$updated\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Console/Commands/CollectIntelligence.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>status" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Api/V1/PlatformController.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<string, mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Http/Controllers/Auth/EcosystemAuthController.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: app/Http/Controllers/Auth/EcosystemAuthController.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: app/Http/Controllers/Auth/EcosystemAuthController.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 1
+			path: app/Http/Controllers/Auth/EcosystemAuthController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Briefing\:\:\$edition_date\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Intelligence/BriefingController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Signal\:\:\$period\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Intelligence/HomeController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Indicator\:\:\$is_published\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Controllers/Intelligence/IndicatorController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Source\:\:\$attribution\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Intelligence/IndicatorController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Item\:\:\$hidden_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Intelligence/NewsroomController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Source\:\:\$item_count\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Intelligence/SourceController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Source\:\:\$series_count\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Intelligence/SourceController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>digest" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Me/PreferenceController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>confidence_score" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Jobs/Analytics/ComputeBusinessDnaJob.php
+
+		-
+			message: '#^Access to an undefined property App\\Livewire\\Analytics\\DashboardBuilderPanel\:\:\$activeDashboard\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Livewire/Analytics/DashboardBuilderPanel.php
+
+		-
+			message: '#^Access to an undefined property App\\Livewire\\Analytics\\DashboardBuilderPanel\:\:\$dashboards\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Analytics/DashboardBuilderPanel.php
+
+		-
+			message: '#^Access to an undefined property App\\Livewire\\Analytics\\DashboardBuilderPanel\:\:\$pickable\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Analytics/DashboardBuilderPanel.php
+
+		-
+			message: '#^Access to an undefined property App\\Livewire\\Analytics\\DashboardBuilderPanel\:\:\$widgets\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Analytics/DashboardBuilderPanel.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>status" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Livewire/Analytics/EcosystemMapPanel.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$title\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Livewire/Analytics/HeaderSearch.php
+
+		-
+			message: '#^Access to an undefined property App\\Livewire\\Analytics\\MetricsPanel\:\:\$dashboard\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Analytics/MetricsPanel.php
+
+		-
+			message: '#^Access to an undefined property App\\Livewire\\Analytics\\MetricsPanel\:\:\$pickable\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Analytics/MetricsPanel.php
+
+		-
+			message: '#^Access to an undefined property App\\Livewire\\Analytics\\SearchPanel\:\:\$alerts\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Analytics/SearchPanel.php
+
+		-
+			message: '#^Access to an undefined property App\\Livewire\\Analytics\\SearchPanel\:\:\$dashboards\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Analytics/SearchPanel.php
+
+		-
+			message: '#^Access to an undefined property App\\Livewire\\Analytics\\SearchPanel\:\:\$insights\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Analytics/SearchPanel.php
+
+		-
+			message: '#^Access to an undefined property App\\Livewire\\Analytics\\SearchPanel\:\:\$recommendations\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Analytics/SearchPanel.php
+
+		-
+			message: '#^Access to an undefined property App\\Livewire\\Analytics\\SearchPanel\:\:\$reports\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Analytics/SearchPanel.php
+
+		-
+			message: '#^Method App\\Models\\AnalyticsAlert\:\:newScoutQuery\(\) should return Illuminate\\Database\\Eloquent\\Builder\<static\(App\\Models\\AnalyticsAlert\)\> but returns Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\AnalyticsAlert\>\.$#'
+			identifier: return.type
+			count: 2
+			path: app/Models/AnalyticsAlert.php
+
+		-
+			message: '#^Method App\\Models\\AnalyticsDashboard\:\:newScoutQuery\(\) should return Illuminate\\Database\\Eloquent\\Builder\<static\(App\\Models\\AnalyticsDashboard\)\> but returns Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\AnalyticsDashboard\>\.$#'
+			identifier: return.type
+			count: 2
+			path: app/Models/AnalyticsDashboard.php
+
+		-
+			message: '#^Method App\\Models\\AnalyticsReport\:\:newScoutQuery\(\) should return Illuminate\\Database\\Eloquent\\Builder\<static\(App\\Models\\AnalyticsReport\)\> but returns Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\AnalyticsReport\>\.$#'
+			identifier: return.type
+			count: 2
+			path: app/Models/AnalyticsReport.php
+
+		-
+			message: '#^Method App\\Models\\CrossPlatformInsight\:\:newScoutQuery\(\) should return Illuminate\\Database\\Eloquent\\Builder\<static\(App\\Models\\CrossPlatformInsight\)\> but returns Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\CrossPlatformInsight\>\.$#'
+			identifier: return.type
+			count: 2
+			path: app/Models/CrossPlatformInsight.php
+
+		-
+			message: '#^Method App\\Models\\IntelligenceEngineRun\:\:durationSeconds\(\) should return int\|null but returns float\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/IntelligenceEngineRun.php
+
+		-
+			message: '#^Method App\\Models\\Recommendation\:\:newScoutQuery\(\) should return Illuminate\\Database\\Eloquent\\Builder\<static\(App\\Models\\Recommendation\)\> but returns Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Recommendation\>\.$#'
+			identifier: return.type
+			count: 2
+			path: app/Models/Recommendation.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type Illuminate\\Http\\Request\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Observers/DataSourceObserver.php
+
+		-
+			message: '#^Access to an undefined property Throwable\:\:\$response\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AiModelRouter.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Briefing\:\:\$sections\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Intelligence/BriefingBuilder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Signal\:\:\$compared_to\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Intelligence/BriefingBuilder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Signal\:\:\$kind\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Intelligence/BriefingBuilder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Signal\:\:\$period\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Intelligence/BriefingBuilder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Signal\:\:\$value\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Intelligence/BriefingBuilder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Source\:\:\$allows_summary\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Intelligence/Collector.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Indicator\:\:\$source_code\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Intelligence/Fetchers/EiaFetcher.php
+
+		-
+			message: '#^Offset ''href'' on null in isset\(\) does not exist\.$#'
+			identifier: isset.offset
+			count: 1
+			path: app/Services/Intelligence/Fetchers/FeedFetcher.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: app/Services/Intelligence/Fetchers/FeedFetcher.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Indicator\:\:\$definition\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Intelligence/Fetchers/WorldBankFetcher.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Indicator\:\:\$is_published\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Intelligence/Fetchers/WorldBankFetcher.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Indicator\:\:\$licence_checked_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Intelligence/Fetchers/WorldBankFetcher.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Indicator\:\:\$source_code\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Services/Intelligence/Fetchers/WorldBankFetcher.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Indicator\:\:\$source_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Intelligence/HealthMonitor.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Source\:\:\$last_error\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Intelligence/HealthMonitor.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Indicator\:\:\$good_direction\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Intelligence/Reading/FigureData.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Indicator\:\:\$is_published\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Intelligence/Reading/Reader.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Indicator\:\:\$source_id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Intelligence/Reading/Reader.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Indicator\:\:\$topic\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Intelligence/Reading/Reader.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Indicator\:\:\$definition\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Intelligence/ReferenceData.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Source\:\:\$licence\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Intelligence/ReferenceData.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Indicator\:\:\$definition\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Intelligence/Search/Finder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Indicator\:\:\$topic\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Intelligence/Search/Finder.php
+
+		-
+			message: '#^Parameter \#1 \$models of method App\\Services\\Intelligence\\Search\\Finder\:\:ranked\(\) expects Illuminate\\Support\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>, Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Intelligence\\Geography\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/Intelligence/Search/Finder.php
+
+		-
+			message: '#^Parameter \#1 \$models of method App\\Services\\Intelligence\\Search\\Finder\:\:ranked\(\) expects Illuminate\\Support\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>, Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Intelligence\\Industry\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/Intelligence/Search/Finder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Source\:\:\$fetcher\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Intelligence/SourceRunner.php
+
+		-
+			message: '#^Binary operation "/" between int\<1, max\> and 0\|1\|2\|3\|4\|8 results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: app/Services/IntelligenceEngineService.php
+
+		-
+			message: '#^Offset ''amber''\|''blue''\|''cyan''\|''gray''\|''green''\|''indigo''\|''orange''\|''pink''\|''purple''\|''teal''\|''violet''\|''yellow'' on array\{blue\: array\{bg\: ''bg\-\[color\-mix\(in…'', text\: ''text\-\[var\(\-\-paper\)\]'', border\: ''border\-\[var\(\-\-line\)\]'', dot\: ''bg\-blue\-400''\}, green\: array\{bg\: ''bg\-\[color\-mix\(in…'', text\: ''text\-\[var\(\-\-paper\)\]'', border\: ''border\-\[var\(\-\-line\)\]'', dot\: ''bg\-green\-400''\}, purple\: array\{bg\: ''bg\-\[color\-mix\(in…'', text\: ''text\-\[var\(\-\-paper\)\]'', border\: ''border\-\[var\(\-\-line\)\]'', dot\: ''bg\-purple\-400''\}, yellow\: array\{bg\: ''bg\-\[color\-mix\(in…'', text\: ''text\-\[var\(\-\-paper\)\]'', border\: ''border\-\[var\(\-\-line\)\]'', dot\: ''bg\-yellow\-400''\}, pink\: array\{bg\: ''bg\-\[color\-mix\(in…'', text\: ''text\-\[var\(\-\-paper\)\]'', border\: ''border\-\[var\(\-\-line\)\]'', dot\: ''bg\-pink\-400''\}, orange\: array\{bg\: ''bg\-\[color\-mix\(in…'', text\: ''text\-\[var\(\-\-paper\)\]'', border\: ''border\-\[var\(\-\-line\)\]'', dot\: ''bg\-orange\-400''\}, teal\: array\{bg\: ''bg\-\[color\-mix\(in…'', text\: ''text\-\[var\(\-\-paper\)\]'', border\: ''border\-\[var\(\-\-line\)\]'', dot\: ''bg\-teal\-400''\}, emerald\: array\{bg\: ''bg\-\[color\-mix\(in…'', text\: ''text\-\[var\(\-\-paper\)\]'', border\: ''border\-\[var\(\-\-line\)\]'', dot\: ''bg\-emerald\-400''\}, \.\.\.\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Services/IntelligenceEngineService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Intelligence\\Signal\:\:\$period\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Library/AlertScanner.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>last_digest_at" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Library/DigestBuilder.php
+
+		-
+			message: '#^Method App\\Services\\Library\\Targets\:\:watching\(\) should return Illuminate\\Support\\Collection\<int, array\{watch\: App\\Models\\Library\\Watch, target\: array\<string, string\>\|null\}\> but returns Illuminate\\Support\\Collection\<int, array\{watch\: App\\Models\\Library\\Watch, target\: array\{kind\: string, key\: string, place\: string, label\: string, sub\: string, href\: string\}\|null\}\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/Library/Targets.php
+
+		-
+			message: '#^Method App\\Services\\Metrics\\MetricReader\:\:rowsFor\(\) should return Illuminate\\Support\\Collection\<string, Illuminate\\Support\\Collection\<int, App\\Models\\ComputedMetric\>\> but returns Illuminate\\Database\\Eloquent\\Collection\<\(int\|string\), Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\ComputedMetric\>\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/Metrics/MetricReader.php
+
+		-
+			message: '#^Method App\\Services\\Search\\GlobalSearch\:\:in\(\) should return Illuminate\\Support\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\> but returns Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\AnalyticsAlert\>\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\AnalyticsDashboard\>\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\AnalyticsReport\>\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\CrossPlatformInsight\>\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Recommendation\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/Search/GlobalSearch.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: app/Sso/AnalyticsProvisioner.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: app/Sso/AnalyticsProvisioner.php
+
+		-
+			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Support/SecretRedactor.php

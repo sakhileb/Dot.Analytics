@@ -17,13 +17,13 @@ class GenerateOpenApiCommandTest extends TestCase
 
     public function test_command_writes_file_by_default(): void
     {
-        $outputPath = public_path('api-docs/openapi.json');
+        $outputPath = $this->specPath();
 
         if (file_exists($outputPath)) {
             unlink($outputPath);
         }
 
-        $this->artisan('analytics:openapi')->assertExitCode(0);
+        $this->artisan('analytics:openapi', ['--path' => $this->specPath()])->assertExitCode(0);
 
         $this->assertFileExists($outputPath);
 
@@ -34,9 +34,9 @@ class GenerateOpenApiCommandTest extends TestCase
 
     public function test_generated_spec_has_required_sections(): void
     {
-        $this->artisan('analytics:openapi')->assertExitCode(0);
+        $this->artisan('analytics:openapi', ['--path' => $this->specPath()])->assertExitCode(0);
 
-        $spec = json_decode(file_get_contents(public_path('api-docs/openapi.json')), true);
+        $spec = json_decode(file_get_contents($this->specPath()), true);
 
         $this->assertArrayHasKey('info', $spec);
         $this->assertArrayHasKey('paths', $spec);
@@ -47,9 +47,9 @@ class GenerateOpenApiCommandTest extends TestCase
 
     public function test_generated_spec_documents_intelligence_endpoints(): void
     {
-        $this->artisan('analytics:openapi')->assertExitCode(0);
+        $this->artisan('analytics:openapi', ['--path' => $this->specPath()])->assertExitCode(0);
 
-        $spec = json_decode(file_get_contents(public_path('api-docs/openapi.json')), true);
+        $spec = json_decode(file_get_contents($this->specPath()), true);
         $paths = array_keys($spec['paths']);
 
         $this->assertContains('/v1/intelligence/engines', $paths);
@@ -59,22 +59,39 @@ class GenerateOpenApiCommandTest extends TestCase
 
     public function test_generated_spec_documents_security_scheme(): void
     {
-        $this->artisan('analytics:openapi')->assertExitCode(0);
+        $this->artisan('analytics:openapi', ['--path' => $this->specPath()])->assertExitCode(0);
 
-        $spec = json_decode(file_get_contents(public_path('api-docs/openapi.json')), true);
+        $spec = json_decode(file_get_contents($this->specPath()), true);
 
         $this->assertArrayHasKey('bearerAuth', $spec['components']['securitySchemes']);
     }
 
     public function test_generated_spec_has_tags_for_all_areas(): void
     {
-        $this->artisan('analytics:openapi')->assertExitCode(0);
+        $this->artisan('analytics:openapi', ['--path' => $this->specPath()])->assertExitCode(0);
 
-        $spec = json_decode(file_get_contents(public_path('api-docs/openapi.json')), true);
+        $spec = json_decode(file_get_contents($this->specPath()), true);
         $tagNames = array_column($spec['tags'], 'name');
 
         $this->assertContains('Intelligence', $tagNames);
         $this->assertContains('Platforms', $tagNames);
         $this->assertContains('Metrics', $tagNames);
+    }
+
+    /** EA-6 (Q-09): a temporary file, so running the suite never rewrites the committed spec. */
+    private function specPath(): string
+    {
+        return $this->tmp ??= sys_get_temp_dir().'/openapi-'.uniqid().'.json';
+    }
+
+    private ?string $tmp = null;
+
+    protected function tearDown(): void
+    {
+        if ($this->tmp !== null && is_file($this->tmp)) {
+            unlink($this->tmp);
+        }
+
+        parent::tearDown();
     }
 }

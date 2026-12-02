@@ -79,16 +79,25 @@ class AnalyticsReport extends Model
         return $this->belongsTo(Team::class);
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function author(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
     }
 
+    /**
+     * @return HasMany<ReportRun, $this>
+     */
     public function runs(): HasMany
     {
         return $this->hasMany(ReportRun::class);
     }
 
+    /**
+     * @return HasOne<ReportRun, $this>
+     */
     public function latestRun(): HasOne
     {
         return $this->hasOne(ReportRun::class, 'analytics_report_id')->latestOfMany();

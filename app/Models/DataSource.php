@@ -59,11 +59,17 @@ class DataSource extends Model
         return $secret;
     }
 
+    /**
+     * @return BelongsTo<Team, $this>
+     */
     public function team(): BelongsTo
     {
         return $this->belongsTo(Team::class);
     }
 
+    /**
+     * @return HasMany<AnalyticsSnapshot, $this>
+     */
     public function snapshots(): HasMany
     {
         return $this->hasMany(AnalyticsSnapshot::class);

@@ -49,8 +49,9 @@ class IngestContractTest extends TestCase
 
     public function test_a_valid_signed_snapshot_is_stored_synchronously_for_the_mapped_team(): void
     {
+        $this->travelTo('2026-10-18 12:00:00'); // the snapshot below is dated the day before; time is fixed so it never ages out
         $source = $this->sourceFor('tasks');
-        $body = $this->snapshotBody($this->company, 'tasks', ['open' => 12, 'overdue' => 3]);
+        $body = $this->snapshotBody($this->company, 'tasks', ['open' => 12, 'overdue' => 3], '2026-10-17T06:00:00Z');
 
         $response = $this->postSnapshot($this->owner, 'tasks', $body, self::SECRET);
 
@@ -240,8 +241,9 @@ class IngestContractTest extends TestCase
 
     public function test_replaying_a_snapshot_returns_the_original_and_does_not_overwrite_it(): void
     {
+        $this->travelTo('2026-10-18 12:00:00');
         $this->sourceFor('tasks');
-        $first = $this->postSnapshot($this->owner, 'tasks', $this->snapshotBody($this->company, 'tasks', ['open' => 12]), self::SECRET);
+        $first = $this->postSnapshot($this->owner, 'tasks', $this->snapshotBody($this->company, 'tasks', ['open' => 12], '2026-10-17T06:00:00Z'), self::SECRET);
         $first->assertStatus(201);
 
         // Same data source, platform, taken_at (written in another zone) and period, different numbers.

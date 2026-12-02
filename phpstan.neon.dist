@@ -1,7 +1,10 @@
 includes:
     - vendor/larastan/larastan/extension.neon
+    - phpstan-baseline.neon
 
 parameters:
     paths:
         - app
     level: 5
+    # EA-6 (Q-01): the baseline holds what was already there when the gate went on, and it only falls: a new error fails CI, and
+    # fixing one removes its line. Most of it is Livewire computed properties and Scout's query types, which Larastan cannot see.
