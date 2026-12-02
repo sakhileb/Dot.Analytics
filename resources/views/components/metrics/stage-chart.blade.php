@@ -66,7 +66,7 @@
             <line class="cross" x1="0" x2="0" y1="{{ $T }}" y2="{{ $T + $plotH }}" visibility="hidden" />
             <circle class="pt" cx="{{ $f($lx) }}" cy="{{ $f($ly) }}" r="4.5" />
             <text class="lab" x="{{ $f($lx) }}" y="{{ $f(max(12, $ly - 14)) }}" text-anchor="end">{{ MetricFormat::value($last['value'], $type, $currency) }}</text>
-            <rect class="hit" x="{{ $L }}" y="{{ $T }}" width="{{ $plotW }}" height="{{ $plotH }}" fill="transparent" tabindex="0" aria-label="Chart values: arrow keys move between days" data-points="{{ json_encode($hits) }}" />
+            <rect class="hit" role="group" x="{{ $L }}" y="{{ $T }}" width="{{ $plotW }}" height="{{ $plotH }}" fill="transparent" tabindex="0" aria-label="Chart values: arrow keys move between days" data-points="{{ json_encode($hits) }}" />
         </svg>
         <div class="tip" hidden></div>
     </div>
